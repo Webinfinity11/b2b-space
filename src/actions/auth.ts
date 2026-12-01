@@ -1,6 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -72,11 +73,14 @@ export async function registerAction(_: FormState, formData: FormData): Promise<
   const exists = await db.user.findUnique({ where: { email: d.email }, select: { id: true } });
   if (exists) return fail(ka.validation.formErrors, formData, { email: ka.auth.emailTaken });
 
-  // Pending invitations for this email are applied on registration — with or without the link.
-  const invitations = await db.companyInvitation.findMany({
-    where: { email: d.email, acceptedAt: null, revokedAt: null, expiresAt: { gt: new Date() } },
-    include: { company: { select: { legalName: true, tradeName: true } } },
-  });
+  // An invitation applies only with its secret link: knowing the invited email is not enough.
+  const token = String(formData.get("invite") ?? "");
+  const invitations = invitedMode && token
+    ? await db.companyInvitation.findMany({
+        where: { tokenHash: createHash("sha256").update(token).digest("hex"), email: d.email, acceptedAt: null, revokedAt: null, expiresAt: { gt: new Date() } },
+        include: { company: { select: { legalName: true, tradeName: true } } },
+      })
+    : [];
   if (invitedMode && invitations.length === 0) return fail(ka.sgba.noInvitation, formData);
 
   const passwordHash = await bcrypt.hash(d.password, 12);
@@ -115,9 +119,8 @@ export async function registerAction(_: FormState, formData: FormData): Promise<
       return u;
     });
     await audit({ actorId: user.id, action: "auth.register", entityType: "User", entityId: user.id, metadata: { company: c.legalName } });
-    // Invited elsewhere too? Those memberships are ready once the account is approved.
-    await applyInvitations(user.id, `${d.firstName} ${d.lastName}`, invitations);
     await notifyAdminsOfRegistration(`${c.legalName} — ${d.firstName} ${d.lastName}`, d.email);
+    await sendRegistrationEmail(d.email, ka.welcome.pendingText, "/login");
     redirect("/login?registered=1");
   }
 
@@ -127,7 +130,15 @@ export async function registerAction(_: FormState, formData: FormData): Promise<
   await applyInvitations(user.id, `${d.firstName} ${d.lastName}`, invitations);
   const h = await headers();
   await createSession(user.id, { ip, userAgent: h.get("user-agent") });
+  await sendRegistrationEmail(d.email, ka.welcome.activeText, "/app");
   redirect("/app");
+}
+
+/** Confirms to the new user that registration went through. No user-typed text goes into it. */
+async function sendRegistrationEmail(to: string, body: string, link: string) {
+  if (!emailEnabled()) return;
+  const { html, text } = renderEmail({ title: ka.welcome.title, body, link, button: ka.email.open, footer: ka.email.footer });
+  await sendEmail({ to, subject: ka.welcome.title, html, text });
 }
 
 async function uniqueCompanySlug(base: string) {

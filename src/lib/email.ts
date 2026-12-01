@@ -1,8 +1,9 @@
 import "server-only";
+import nodemailer, { type Transporter } from "nodemailer";
 
 /**
- * Transactional email. Provider: Resend HTTP API (RESEND_API_KEY + EMAIL_FROM).
- * Without a key, emails are skipped (logged in development) — the app keeps working.
+ * Transactional email over the client's own mailbox (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS;
+ * EMAIL_FROM optional). Without them, emails are skipped (logged in development) — the app keeps working.
  */
 
 export function appUrl(): string {
@@ -13,7 +14,7 @@ export function appUrl(): string {
 }
 
 export function emailEnabled() {
-  return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -36,20 +37,30 @@ ${url ? `<a href="${esc(url)}" style="display:inline-block;background:#1d45d1;co
   return { html, text };
 }
 
+let transport: Transporter | undefined;
+
+function mailer() {
+  const port = Number(process.env.SMTP_PORT || 465);
+  return (transport ??= nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  }));
+}
+
 export async function sendEmail(msg: { to: string; subject: string; html: string; text: string }): Promise<boolean> {
   if (!emailEnabled()) {
-    if (process.env.NODE_ENV !== "production") console.info(`[email skipped — no RESEND_API_KEY] to=${msg.to} subject=${msg.subject}`);
+    if (process.env.NODE_ENV !== "production") console.info(`[email skipped — no SMTP settings] to=${msg.to} subject=${msg.subject}`);
     return false;
   }
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [msg.to], subject: msg.subject, html: msg.html, text: msg.text }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) console.error(`[email] ${res.status} ${await res.text().catch(() => "")}`);
-    return res.ok;
+    const from = process.env.EMAIL_FROM || { name: "SGBA Business Network", address: process.env.SMTP_USER! };
+    await mailer().sendMail({ from, to: msg.to, subject: msg.subject, html: msg.html, text: msg.text });
+    return true;
   } catch (e) {
     console.error("[email] send failed", e);
     return false;
