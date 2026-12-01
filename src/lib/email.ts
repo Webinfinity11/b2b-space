@@ -59,7 +59,9 @@ export async function sendEmail(msg: { to: string; subject: string; html: string
   }
   try {
     const from = process.env.EMAIL_FROM || { name: "SGBA Business Network", address: process.env.SMTP_USER! };
-    await mailer().sendMail({ from, to: msg.to, subject: msg.subject, html: msg.html, text: msg.text });
+    // The platform admin signs in with a plain login name, so their mail goes to the platform mailbox.
+    const to = msg.to.includes("@") ? msg.to : process.env.ADMIN_NOTIFY_EMAIL || process.env.SMTP_USER!;
+    await mailer().sendMail({ from, to, subject: msg.subject, html: msg.html, text: msg.text });
     return true;
   } catch (e) {
     console.error("[email] send failed", e);

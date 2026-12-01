@@ -157,7 +157,7 @@ async function notifyAdminsOfRegistration(name: string, email: string) {
   const { html, text } = renderEmail({
     title: ka.approval.adminEmailTitle,
     body: `${name} · ${email}`,
-    link: "/admin/users?status=PENDING",
+    link: "/admin/registrations",
     button: ka.email.open,
     footer: ka.email.footer,
   });
