@@ -123,7 +123,7 @@ export async function loadDemoData(db: PrismaClient, password: string) {
         country: "GE",
         city,
         legalAddress: `${city}, სატესტო მისამართი`,
-        description: `${name} — ${industry}. სატესტო პროფილი.`,
+        description: `${name} - ${industry}. სატესტო პროფილი.`,
         contactPerson: sgba ? "მაია ტატულაშვილი" : `${name} მენეჯერი`,
         contactEmail: user.email,
         contactPhone: user.phone,
@@ -172,7 +172,7 @@ export async function loadDemoData(db: PrismaClient, password: string) {
     await db.conversation.create({
       data: {
         offerId: offerId[title],
-        subject: `${sellerName} — ${title}`,
+        subject: `${sellerName} - ${title}`,
         stage,
         amount,
         commissionPct: pct,
@@ -187,7 +187,7 @@ export async function loadDemoData(db: PrismaClient, password: string) {
           create: [
             { kind: "SYSTEM", body: "conversation.opened" },
             { kind: "TEXT", senderId: owner[buyer], body: `გამარჯობა! ${buyerName}-ს აინტერესებს „${title}“. გთხოვთ, გამოგვიგზავნოთ პირობები.` },
-            { kind: "TEXT", senderId: owner[seller], body: "გამარჯობა! სიამოვნებით — დეტალურ შეთავაზებას დღესვე გამოგიგზავნით." },
+            { kind: "TEXT", senderId: owner[seller], body: "გამარჯობა! სიამოვნებით - დეტალურ შეთავაზებას დღესვე გამოგიგზავნით." },
           ],
         },
       },

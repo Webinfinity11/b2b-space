@@ -6,9 +6,8 @@ import { hasPermission } from "@/lib/permissions";
 import { companyName } from "@/lib/public";
 import { Shell, type NavGroup } from "@/components/panel/Shell";
 import { Topbar } from "@/components/panel/Topbar";
-import { PillNav } from "@/components/panel/PillNav";
 
-export const metadata: Metadata = { title: { default: ka.panel.title, template: `%s — ${ka.brand}` } };
+export const metadata: Metadata = { title: { default: ka.panel.title, template: `%s - ${ka.brand}` } };
 
 /**
  * Participant panel (users & companies). Completely separate from /admin:
@@ -31,27 +30,24 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
         { href: "/app", label: n.home, icon: "home" },
         { href: "/offers", label: n.offers, icon: "tag" },
         { href: "/companies", label: n.businesses, icon: "building" },
-        { href: "/app/campaigns", label: n.campaigns, icon: "megaphone" },
-        { href: "/app/notifications", label: n.messages, badge: unread, icon: "bell" },
         { href: "/app/conversations", label: n.deals, icon: "handshake" },
-        ...(active ? [{ href: "/company/team", label: n.employees, icon: "users" as const }] : []),
+        { href: "/app/campaigns", label: n.campaigns, icon: "megaphone" },
+      ],
+    },
+    {
+      compact: true,
+      items: [
+        ...(active ? [{ href: "/company/offers", label: n.myOffers, icon: "star" as const }, { href: "/company/requests", label: n.myRequests, icon: "search" as const }] : []),
         { href: "/app/invoices", label: n.documents, icon: "file" },
         ...(canFinance ? [{ href: "/app/finance", label: n.finance, icon: "coins" as const }] : []),
         { href: "/app/analytics", label: n.analytics, icon: "chart" },
+        { href: "/app/notifications", label: n.messages, badge: unread, icon: "bell" },
+        ...(active ? [{ href: "/company/team", label: n.employees, icon: "users" as const }] : []),
+        ...(active && hasPermission(active, "company.edit") ? [{ href: "/company/profile", label: n.companyProfile, icon: "building" as const }] : []),
+        { href: owner ? "/company/settings" : "/app/profile", label: owner ? n.settings : ka.panel.profile, icon: "settings" },
       ],
     },
   ];
-  if (active) {
-    groups.push({
-      title: n.myCompany,
-      items: [
-        { href: "/company/offers", label: n.myOffers, icon: "star" },
-        { href: "/company/requests", label: n.myRequests, icon: "search" },
-        ...(hasPermission(active, "company.edit") ? [{ href: "/company/profile", label: n.companyProfile, icon: "building" as const }] : []),
-      ],
-    });
-  }
-  groups.push({ items: [{ href: owner ? "/company/settings" : "/app/profile", label: owner ? n.settings : ka.panel.profile, icon: "settings" }] });
 
   const companies = memberships.map((mm) => ({ id: mm.companyId, name: companyName(mm.company) }));
   const companyLinks = [
@@ -68,10 +64,9 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
       groups={groups}
       top={
         <Topbar
-          center={<PillNav groups={groups} />}
-          firstName={user.firstName}
           avatarUrl={user.avatarUrl}
           fullName={`${user.firstName} ${user.lastName}`}
+          title={active ? companyName(active.company) : `${user.firstName} ${user.lastName}`}
           sub={active ? `${companyName(active.company)} · ${ka.enums.memberRole[active.role]}` : ka.panel.personalMode}
           unread={unread}
           companies={companies}

@@ -16,6 +16,7 @@ import { Card, CardBody, CardHeader, EmptyState } from "@/components/ui/Card";
 import { CompanyLogo } from "@/components/site/CompanyLogo";
 import { OfferCard } from "@/components/site/OfferCard";
 import { MediaView } from "@/components/site/MediaView";
+import { stockCover } from "@/lib/cover";
 
 export async function generateMetadata({ params }: PageProps<"/companies/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -40,9 +41,8 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
 
   return (
     <>
-      <div aria-hidden="true" className="h-32 rounded-[18px] bg-gradient-to-r from-blue-soft to-blue-soft-2 md:h-40">
-        <div className="h-full w-full rounded-[18px] bg-[url(/images/banner-art.webp)] bg-contain bg-right bg-no-repeat [mask-image:linear-gradient(to_right,transparent_40%,#000_75%)]" />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- company cover */}
+      <img src={company.coverUrl || stockCover(company.id)} alt="" className="h-36 w-full rounded-[14px] object-cover md:h-52" />
       <div className="px-3 sm:px-5">
         <div className="relative -mt-12 flex flex-col gap-5 rounded-card border border-line bg-surface p-5 shadow-card md:flex-row md:items-center md:p-6">
           <CompanyLogo name={name} url={company.logoUrl} size={88} />

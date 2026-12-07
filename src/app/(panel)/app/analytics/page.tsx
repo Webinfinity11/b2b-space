@@ -96,7 +96,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/app/an
         names.set(top.id, top.name);
       }
     }
-    if (names.size === 0) names.set("—", ka.analyticsFilter.other);
+    if (names.size === 0) names.set("-", ka.analyticsFilter.other);
     for (const [id, name] of names) {
       const row = perIndustry.get(id) ?? { name, count: 0, value: 0 };
       row.count++;

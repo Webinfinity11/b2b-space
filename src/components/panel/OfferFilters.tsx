@@ -81,7 +81,7 @@ export function OfferFilters({ q, category, categories, scope, scopeValue, sort,
         defaultValue={value}
         onChange={apply}
         aria-label={label}
-        className={`h-11 w-full cursor-pointer appearance-none rounded-full! border bg-surface pl-4 pr-10 text-[13px] text-ink transition-colors hover:border-ink/40 sm:min-w-[190px] ${value ? "border-ink font-semibold" : "border-line"}`}
+        className={`h-11 w-full cursor-pointer appearance-none rounded-[10px]! border bg-surface pl-4 pr-10 text-[13px] text-ink transition-colors hover:border-ink/40 sm:min-w-[190px] ${value ? "border-ink font-semibold" : "border-line"}`}
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -94,11 +94,11 @@ export function OfferFilters({ q, category, categories, scope, scopeValue, sort,
   );
 
   return (
-    <form ref={form} action="/offers" role="search" onSubmit={submit} aria-busy={pending} className="mb-3 rounded-[28px] bg-surface p-2.5 shadow-[0_10px_30px_-18px_rgb(11_18_37/0.25)]">
+    <form ref={form} action="/offers" role="search" onSubmit={submit} aria-busy={pending} className="mb-4 rounded-[14px] border border-line bg-surface p-3">
       {type && <input type="hidden" name="type" value={type} />}
       {badge && <input type="hidden" name="badge" value={badge} />}
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex h-11 min-w-[220px] flex-1 items-center gap-2.5 rounded-full border border-line pl-4 pr-2 text-muted transition-colors hover:border-ink/40 focus-within:border-ink">
+        <label className="flex h-11 min-w-[220px] flex-1 items-center gap-2.5 rounded-[10px] border border-line pl-4 pr-2 text-muted transition-colors hover:border-ink/40 focus-within:border-ink">
           {pending ? <span aria-hidden="true" className="size-4 shrink-0 animate-spin rounded-full border-2 border-line border-t-ink" /> : <Icon name="search" size={16} />}
           <input
             ref={input}
@@ -121,7 +121,7 @@ export function OfferFilters({ q, category, categories, scope, scopeValue, sort,
         </label>
         {select("category", ka.sgba.categoryAll, category ?? "", [{ value: "", label: ka.sgba.categoryAll }, ...categories])}
         {scope && select("scope", ka.sectors.filterForMe, scopeValue ?? "", scope)}
-        <button type="submit" className="h-11 w-full rounded-full bg-ink px-10 text-[13px] font-bold text-surface transition-opacity hover:opacity-85 sm:w-auto">{ka.sgba.searchButton}</button>
+        <button type="submit" className="h-11 w-full rounded-[10px] bg-accent px-10 text-[13px] font-bold text-surface transition-opacity hover:opacity-85 sm:w-auto">{ka.sgba.searchButton}</button>
       </div>
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">

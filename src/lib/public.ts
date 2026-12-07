@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
 import { offersForIndustries } from "./sectors";
+import { stockCover } from "@/lib/cover";
 
 /**
  * Public data access. Everything returned from here may be rendered to guests,
@@ -19,6 +20,7 @@ export const publicCompanySelect = {
   country: true,
   description: true,
   logoUrl: true,
+  coverUrl: true,
   verificationStatus: true,
   customCategory: true,
   businessRole: true,
@@ -181,13 +183,16 @@ const offerInternalSelect = {
   commissionText: true,
   authorUserId: true,
   category: { select: { name: true, slug: true } },
-  company: { select: { slug: true, legalName: true, tradeName: true, logoUrl: true, verificationStatus: true } },
+  company: { select: { slug: true, legalName: true, tradeName: true, logoUrl: true, coverUrl: true, verificationStatus: true } },
+  attachments: { orderBy: { sortOrder: "asc" }, select: { url: true, isImage: true } },
   author: { select: { firstName: true, lastName: true } },
 } satisfies Prisma.OfferSelect;
 
 type OfferInternal = Prisma.OfferGetPayload<{ select: typeof offerInternalSelect }>;
 
-export type PublicOffer = Omit<OfferInternal, "company" | "author" | "authorUserId" | "priceMin" | "priceMax" | "quantity" | "commissionPct"> & {
+export type PublicOffer = Omit<OfferInternal, "company" | "author" | "authorUserId" | "attachments" | "priceMin" | "priceMax" | "quantity" | "commissionPct"> & {
+  /** Card photo. Anonymous offers always get a stock one, so a picture never gives the author away. */
+  cover: string;
   commissionPct: string | null;
   priceMin: string | null;
   priceMax: string | null;
@@ -203,7 +208,7 @@ export type PublicOffer = Omit<OfferInternal, "company" | "author" | "authorUser
  * author/company identity is dropped here — it never reaches the client payload.
  */
 export function toPublicOffer(o: OfferInternal): PublicOffer {
-  const { company, author, authorUserId: _authorUserId, ...rest } = o;
+  const { company, author, authorUserId: _authorUserId, attachments, ...rest } = o;
   void _authorUserId;
   const publisher: PublicOffer["publisher"] = o.isAnonymous
     ? { kind: "anonymous" }
@@ -216,8 +221,10 @@ export function toPublicOffer(o: OfferInternal): PublicOffer {
           verified: company.verificationStatus === "VERIFIED",
         }
       : { kind: "person", name: `${author.firstName} ${author.lastName.charAt(0)}.` };
+  const own = o.isAnonymous ? null : (attachments.find((a) => a.isImage)?.url ?? company?.coverUrl);
   return {
     ...rest,
+    cover: own || stockCover(o.id),
     priceMin: o.priceMin?.toString() ?? null,
     priceMax: o.priceMax?.toString() ?? null,
     quantity: o.quantity?.toString() ?? null,
@@ -317,7 +324,7 @@ export async function getPublicOffer(id: string, loggedIn: boolean) {
   if (!row) return null;
   const { companyId, attachments, ...rest } = row;
   return {
-    offer: toPublicOffer(rest),
+    offer: toPublicOffer({ ...rest, attachments }),
     attachments,
     restricted: !loggedIn && row.visibility === "REGISTERED",
     internal: { authorUserId: row.authorUserId, companyId },

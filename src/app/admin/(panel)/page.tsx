@@ -104,12 +104,12 @@ export default async function AdminOverviewPage() {
         }
       />
 
-      <section className="relative isolate flex min-h-[260px] items-center overflow-hidden rounded-[16px] bg-[#1d45d1] shadow-[0_18px_40px_-22px_rgb(29_69_209/0.55)]">
+      <section className="relative isolate flex min-h-[260px] items-center overflow-hidden rounded-[16px] bg-[#143560] shadow-[0_18px_40px_-22px_rgb(29_69_209/0.55)]">
         <HeroArt data={heroData} />
         <div className="relative z-20 w-full px-6 py-7 sm:w-[58%] sm:px-9">
           <h2 className="text-[26px] font-extrabold leading-[1.3] tracking-[-0.5px] text-white sm:text-[32px]">{badge?.name ?? ka.admin.overview}</h2>
           <p className="mb-5 mt-2 max-w-md text-[13.5px] leading-relaxed text-white/80">{badge?.description ?? ka.admin.overviewText}</p>
-          <Link href="/admin/badges" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-bold text-[#1d45d1] shadow-[0_8px_20px_-8px_rgb(8_20_80/0.5)] transition-transform hover:-translate-y-px">
+          <Link href="/admin/badges" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-bold text-[#143560] shadow-[0_8px_20px_-8px_rgb(8_20_80/0.5)] transition-transform hover:-translate-y-px">
             {ka.sgba.badgesTitle} <Icon name="arrow" size={17} />
           </Link>
         </div>

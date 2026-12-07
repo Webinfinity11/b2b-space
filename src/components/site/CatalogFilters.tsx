@@ -35,7 +35,7 @@ export function CatalogFilters({
           <option value="">{ka.catalog.allCategories}</option>
           {categories.map((c) => (
             <optgroup key={c.id} label={c.name}>
-              <option value={c.slug}>{c.name} — {ka.common.all}</option>
+              <option value={c.slug}>{c.name} - {ka.common.all}</option>
               {c.children.map((ch) => (
                 <option key={ch.id} value={ch.slug}>{ch.name}</option>
               ))}

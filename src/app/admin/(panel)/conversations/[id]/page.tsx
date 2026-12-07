@@ -106,7 +106,7 @@ export default async function AdminConversationPage({ params }: PageProps<"/admi
               <ActionForm action={setDealCommissionAction} toast className="mt-3 space-y-2 border-t border-line pt-3 text-sm">
                 <input type="hidden" name="conversationId" value={c.id} />
                 <Field label={`${ka.sgba.dealCommission} %`} name="commissionPct">
-                  <Input name="commissionPct" inputMode="decimal" defaultValue={c.commissionPct?.toString() ?? ""} placeholder={c.offer?.commissionPct?.toString() ?? "—"} className="h-9 w-28 text-sm" />
+                  <Input name="commissionPct" inputMode="decimal" defaultValue={c.commissionPct?.toString() ?? ""} placeholder={c.offer?.commissionPct?.toString() ?? "-"} className="h-9 w-28 text-sm" />
                 </Field>
                 <SubmitButton size="sm" variant="secondary">{ka.common.save}</SubmitButton>
               </ActionForm>

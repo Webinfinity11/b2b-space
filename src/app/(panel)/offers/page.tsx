@@ -48,7 +48,7 @@ export default async function OffersPage({ searchParams }: PageProps<"/offers">)
     return s ? `/offers?${s}` : "/offers";
   };
   const pill = (active: boolean) =>
-    `whitespace-nowrap rounded-full border px-4 py-1.5 text-[13px] transition-colors ${active ? "border-ink bg-ink font-semibold text-surface" : "border-line bg-surface text-secondary hover:border-ink/40 hover:text-ink"}`;
+    `whitespace-nowrap rounded-[9px] border px-4 py-2 text-[13px] transition-colors ${active ? "border-accent bg-accent font-semibold text-white" : "border-line bg-surface text-ink hover:border-accent/50"}`;
 
   const featuredItems = featuredResult?.items ?? [];
   const sections: OfferSection[] = [

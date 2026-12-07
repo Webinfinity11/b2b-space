@@ -47,12 +47,12 @@ export default async function RegistrationsPage() {
                 </div>
                 {c && (
                   <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                    <Item label={ka.sgba.industry} value={c.categories.map((x) => x.category.name).join(", ") || "—"} />
-                    <Item label={ka.sgba.city} value={c.city ?? "—"} />
+                    <Item label={ka.sgba.industry} value={c.categories.map((x) => x.category.name).join(", ") || "-"} />
+                    <Item label={ka.sgba.city} value={c.city ?? "-"} />
                     <Item label={ka.sgba.role} value={ka.sgba.roles[c.businessRole]} />
                     <Item label={ka.sgba.size} value={ka.sgba.sizeFull[c.size]} />
-                    <Item label={ka.sgba.direction} value={c.direction || "—"} />
-                    <Item label={ka.sgba.legalAddressOptional} value={c.legalAddress || "—"} />
+                    <Item label={ka.sgba.direction} value={c.direction || "-"} />
+                    <Item label={ka.sgba.legalAddressOptional} value={c.legalAddress || "-"} />
                   </dl>
                 )}
                 <div className="mt-4 rounded-[10px] bg-canvas px-3 py-2.5 text-sm">

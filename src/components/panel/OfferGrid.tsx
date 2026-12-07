@@ -11,7 +11,7 @@ import { OfferFace, offerCardClass } from "./OfferFace";
 /** One selectable card; `onOpen` decides whether details show in a popup or in a side panel. */
 export function OfferTile({ offer: o, selected = false, onOpen }: { offer: PublicOffer; selected?: boolean; onOpen: () => void }) {
   return (
-    <article className={`${offerCardClass} ${selected ? "border-ink!" : ""}`}>
+    <article className={`${offerCardClass} ${selected ? "border-accent!" : ""}`}>
       <OfferFace
         offer={o}
         badge={
@@ -22,7 +22,7 @@ export function OfferTile({ offer: o, selected = false, onOpen }: { offer: Publi
           ) : null
         }
       />
-      <button type="button" onClick={onOpen} aria-pressed={selected} aria-label={`${ka.sgba.details}: ${o.title}`} className="absolute inset-0 rounded-[20px]" />
+      <button type="button" onClick={onOpen} aria-pressed={selected} aria-label={`${ka.sgba.details}: ${o.title}`} className="absolute inset-0 rounded-[14px]" />
     </article>
   );
 }
@@ -42,7 +42,7 @@ export function OfferGrid({ offers, respondAs, ownSlug, cols = 4 }: { offers: Pu
 
   return (
     <>
-      <div className={`grid gap-3 sm:grid-cols-2 ${cols === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
+      <div className={`grid gap-4 sm:grid-cols-2 ${cols === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
         {offers.map((o) => (
           <OfferTile key={o.id} offer={o} onOpen={() => setOpen(o)} />
         ))}

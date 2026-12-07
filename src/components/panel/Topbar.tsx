@@ -1,86 +1,62 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ka } from "@/i18n/ka";
 import { Icon } from "@/components/ui/Icon";
 import { HeaderSearch } from "@/components/ui/HeaderSearch";
-import { SearchDialog } from "@/components/ui/SearchDialog";
 import { ProfileMenu } from "./ProfileMenu";
-import { Wordmark } from "@/components/ui/Wordmark";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
-/** Top bar: wordmark + search on the left · theme, notifications and one account control on the right. */
-export async function Topbar({
+/** Top bar: search on the left · notifications, messages and the company/account control on the right. */
+export function Topbar({
   fullName,
   sub,
+  title,
   unread,
-  searchAction = "/offers",
-  notificationsHref = "/app/notifications",
-  profileHref = "/app/profile",
-  searchPlaceholder = ka.sgba.searchPlaceholder,
+  admin = false,
   companies,
   activeCompanyId = null,
   companyLinks = [],
-  label,
   avatarUrl = null,
-  center,
 }: {
-  /** Replaces the search field (member header: pill navigation). */
-  center?: ReactNode;
-  subtitle?: string;
-  searchPlaceholder?: string;
-  firstName: string;
   fullName: string;
   sub: string;
+  /** Shown on the account control (company name). */
+  title: string;
   unread: number;
-  searchAction?: string;
-  notificationsHref?: string | null;
-  profileHref?: string;
+  admin?: boolean;
   companies?: { id: string; name: string }[];
   activeCompanyId?: string | null;
   companyLinks?: { href: string; label: string }[];
-  /** Small tag next to the wordmark (e.g. "ადმინისტრირება"). */
-  label?: string;
   avatarUrl?: string | null;
 }) {
-  const initials = fullName
-    .split(" ")
-    .map((p) => p.slice(0, 1))
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const initials = fullName.split(" ").map((p) => p.slice(0, 1)).join("").slice(0, 2).toUpperCase();
+  const iconLink = "relative grid size-10 shrink-0 place-items-center rounded-full text-ink hover:bg-chip";
   return (
     <>
-      <div className="flex shrink-0 items-center gap-3">
-        <Wordmark sub={label} />
-      </div>
-      {center ?? (
-        <div className="hidden w-full max-w-[640px] flex-1 md:ml-4 md:block xl:ml-8">
-          {searchAction === "/offers" ? (
-            <HeaderSearch placeholder={searchPlaceholder} />
-          ) : (
-            <form action={searchAction} method="get" role="search">
-              <label className="flex h-11 items-center gap-3 rounded-full border border-line bg-surface-2 px-4 text-muted focus-within:border-accent/50 focus-within:bg-surface">
-                <Icon name="search" size={18} />
-                <input name="q" type="search" placeholder={searchPlaceholder} aria-label={searchPlaceholder} className="h-full w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none" />
-              </label>
-            </form>
-          )}
-        </div>
-      )}
-      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
-        <SearchDialog admin={searchAction.startsWith("/admin")} className={center ? "sm:border sm:border-line sm:bg-surface" : "md:hidden"} />
-        <ThemeToggle />
-        {notificationsHref && (
-          <Link
-            href={notificationsHref}
-            aria-label={ka.panel.notifications}
-            className="relative grid size-11 place-items-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent/40 hover:text-accent"
-          >
-            <Icon name="bell" size={20} />
-            {unread > 0 && <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-accent ring-2 ring-surface" />}
-          </Link>
+      <div className="min-w-0 max-w-[660px] flex-1">
+        {admin ? (
+          <form action="/admin/companies" method="get" role="search">
+            <label className="flex h-11 items-center gap-3 rounded-[10px] border border-line bg-surface-2 px-4 text-muted focus-within:border-accent/50 focus-within:bg-surface">
+              <Icon name="search" size={18} />
+              <input name="q" type="search" placeholder={ka.top.adminSearch} aria-label={ka.top.adminSearch} className="h-full w-full min-w-0 bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none" />
+            </label>
+          </form>
+        ) : (
+          <HeaderSearch placeholder={ka.sgba.searchPlaceholder} />
         )}
-        <ProfileMenu initials={initials} fullName={fullName} sub={sub} profileHref={profileHref} avatarUrl={avatarUrl} companies={companies} activeCompanyId={activeCompanyId} links={companyLinks} />
+      </div>
+      <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+        {!admin && (
+          <>
+            <Link href="/app/notifications" aria-label={ka.panel.notifications} className={`${iconLink} max-sm:hidden`}>
+              <Icon name="bell" size={21} />
+              {unread > 0 && <span className="absolute right-2 top-2 size-2 rounded-full bg-[#2f6fd6] ring-2 ring-surface" />}
+            </Link>
+            <Link href="/app/conversations" aria-label={ka.sgba.nav.deals} className={`${iconLink} max-sm:hidden`}>
+              <Icon name="mail" size={21} />
+            </Link>
+            <span aria-hidden="true" className="mx-1 hidden h-7 w-px bg-line sm:block" />
+          </>
+        )}
+        <ProfileMenu initials={initials} fullName={fullName} sub={sub} title={title} profileHref={admin ? "/admin" : "/app/profile"} avatarUrl={avatarUrl} companies={companies} activeCompanyId={activeCompanyId} links={companyLinks} />
       </div>
     </>
   );

@@ -22,6 +22,18 @@ export function partyLabel(p: Party, viewerSide: ParticipantSide | null, viewerI
   return p.company ? `${person} · ${companyName(p.company)}` : person;
 }
 
+/** Picture next to a participant's messages: company logo, else personal photo, else initials. An anonymous party gets neither. */
+export function partyAvatar(
+  p: Party & { user: { avatarUrl: string | null }; company: { logoUrl: string | null } | null },
+  viewerSide: ParticipantSide | null,
+  viewerId: string,
+) {
+  if (p.userId !== viewerId && viewerSide !== p.side && !p.identityRevealed) return { src: null, initials: "?", name: ka.chat.anonymousParty };
+  const name = p.company ? companyName(p.company) : `${p.user.firstName} ${p.user.lastName}`;
+  const initials = name.replace(/[^p{L}p{N}]/gu, "").slice(0, 2).toUpperCase();
+  return { src: p.company?.logoUrl || p.user.avatarUrl, initials, name };
+}
+
 export function otherPartyLabel(parties: Party[], viewerSide: ParticipantSide | null) {
   const other = parties.find((p) => p.side !== viewerSide);
   if (!other) return ka.common.none;
@@ -35,6 +47,6 @@ export const partySelect = {
   identityRevealed: true,
   companyId: true,
   lastReadAt: true,
-  user: { select: { firstName: true, lastName: true } },
-  company: { select: { legalName: true, tradeName: true } },
+  user: { select: { firstName: true, lastName: true, avatarUrl: true } },
+  company: { select: { legalName: true, tradeName: true, logoUrl: true } },
 } as const;

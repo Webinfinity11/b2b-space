@@ -79,7 +79,7 @@ export default async function AdminCommissionsPage() {
           {rows.map((r) => (
             <tr key={r.id}>
               <Td>
-                {r.company ? companyName(r.company) : "—"}
+                {r.company ? companyName(r.company) : "-"}
                 <div className="text-xs text-muted">{formatDate(r.createdAt)}</div>
               </Td>
               <Td>

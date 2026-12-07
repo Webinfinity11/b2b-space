@@ -12,6 +12,7 @@ export function ProfileMenu({
   initials,
   fullName,
   sub,
+  title,
   profileHref,
   avatarUrl,
   companies = [],
@@ -22,6 +23,7 @@ export function ProfileMenu({
   firstName?: string;
   fullName: string;
   sub: string;
+  title: string;
   profileHref: string;
   avatarUrl?: string | null;
   companies?: { id: string; name: string }[];
@@ -50,17 +52,14 @@ export function ProfileMenu({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={fullName}
-        className="flex h-11 items-center gap-2.5 rounded-full border border-line bg-surface py-1 pl-1 pr-3 transition-colors hover:border-accent/40 max-sm:pr-1"
+        className="flex h-11 items-center gap-2.5 rounded-[10px] px-1 transition-colors hover:bg-chip"
       >
-        <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-accent text-[13px] font-bold text-white">
+        <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-soft text-[13px] font-bold text-ink">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {avatarUrl ? <img src={avatarUrl} alt="" className="size-full object-cover" /> : initials}
         </span>
-        <span className="hidden min-w-0 max-w-[190px] text-left leading-tight sm:block xl:max-[1399px]:hidden">
-          <span className="block truncate text-[13px] font-bold text-ink">{fullName}</span>
-          <span className="block truncate text-[11px] text-muted">{sub}</span>
-        </span>
-        <Icon name="chevron" size={14} className={`hidden text-muted transition-transform sm:block xl:max-[1399px]:hidden ${open ? "rotate-180" : ""}`} />
+        <span className="hidden max-w-[220px] truncate text-[13.5px] font-bold text-ink md:block">{title}</span>
+        <Icon name="chevron" size={16} className={`text-ink transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div className="absolute right-0 top-[52px] z-40 w-72 rounded-[13px] border border-line bg-surface p-2 shadow-[0_14px_40px_rgb(33_55_105/0.14)]">
@@ -92,6 +91,9 @@ export function ProfileMenu({
             </>
           )}
           <div className="my-1 h-px bg-line" />
+          <Link href="/app/notifications" onClick={() => setOpen(false)} className={`${item} sm:hidden ${profileHref === "/admin" ? "hidden" : ""}`}>
+            {ka.panel.notifications} <Icon name="bell" size={15} />
+          </Link>
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className={item}>
               {l.label}

@@ -5,7 +5,7 @@ import type { Trend } from "@/lib/trend";
 export type Tone = "blue" | "green" | "violet" | "amber" | "pink";
 /** Per-tile accent: icon chip tint + line colour. */
 const TONES: Record<Tone, { color: string; chip: string }> = {
-  blue: { color: "#1d45d1", chip: "bg-[#e6edff] text-[#1d45d1]" },
+  blue: { color: "#143560", chip: "bg-[#e6edff] text-[#143560]" },
   green: { color: "#12a572", chip: "bg-[#dcf6ea] text-[#0e8a5f]" },
   violet: { color: "#7a56e8", chip: "bg-[#ece6ff] text-[#6a45d8]" },
   amber: { color: "#e8920f", chip: "bg-[#fff0d4] text-[#c77700]" },

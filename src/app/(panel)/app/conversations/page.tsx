@@ -14,11 +14,12 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { KpiCard, PageHeader } from "@/components/ui/Card";
 import { StagePill } from "@/components/panel/StagePill";
+import { ResponsiveTable } from "@/components/ui/ResponsiveTable";
 
 export const metadata: Metadata = { title: ka.sgba.nav.deals };
 
 type Party = { side: "AUTHOR" | "RESPONDER"; identityRevealed: boolean; user: { firstName: string; lastName: string }; company: { legalName: string; tradeName: string | null } | null };
-const partyName = (p?: Party) => (!p ? "—" : !p.identityRevealed ? ka.chat.anonymousParty : p.company ? companyName(p.company) : `${p.user.firstName} ${p.user.lastName}`);
+const partyName = (p?: Party) => (!p ? "-" : !p.identityRevealed ? ka.chat.anonymousParty : p.company ? companyName(p.company) : `${p.user.firstName} ${p.user.lastName}`);
 
 /** Negotiations table: seller/offer, buyer, stage, amount, platform commission. */
 export default async function DealsPage({ searchParams }: PageProps<"/app/conversations">) {
@@ -69,8 +70,9 @@ export default async function DealsPage({ searchParams }: PageProps<"/app/conver
         {rows.length === 0 ? (
           <p className="px-6 py-14 text-center text-sm text-muted">{ka.sgba.noDealsTable}</p>
         ) : (
+          <ResponsiveTable>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-sm">
+            <table className="w-full md:min-w-[820px] text-sm">
               <thead>
                 <tr className="border-b border-line bg-canvas/60 text-left text-xs text-muted">
                   <th className="px-5 py-3 font-medium">{ka.sgba.colSellerOffer}</th>
@@ -101,9 +103,9 @@ export default async function DealsPage({ searchParams }: PageProps<"/app/conver
                       </td>
                       <td className="px-5 py-3.5">{partyName(buyer)}</td>
                       <td className="px-5 py-3.5"><StagePill stage={c.stage} /></td>
-                      <td className="px-5 py-3.5 text-right font-semibold tabular-nums">{amount !== null ? formatAmount(amount, "GEL") : "—"}</td>
+                      <td className="px-5 py-3.5 text-right font-semibold tabular-nums">{amount !== null ? formatAmount(amount, "GEL") : "-"}</td>
                       <td className="px-5 py-3.5 text-right text-xs font-semibold text-success tabular-nums">
-                        {amount !== null && pct ? ka.sgba.commissionLine(formatAmount(expectedCommission(c, rules), "GEL"), pct.toString()) : "—"}
+                        {amount !== null && pct ? ka.sgba.commissionLine(formatAmount(expectedCommission(c, rules), "GEL"), pct.toString()) : "-"}
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <Link href={`/app/conversations/${c.id}`} className="whitespace-nowrap text-sm font-medium text-accent-strong hover:underline">{ka.sgba.open} →</Link>
@@ -114,6 +116,7 @@ export default async function DealsPage({ searchParams }: PageProps<"/app/conver
               </tbody>
             </table>
           </div>
+          </ResponsiveTable>
         )}
       </div>
     </>

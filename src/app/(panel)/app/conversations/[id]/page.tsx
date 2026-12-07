@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { ResponseStatusBadge } from "@/components/panel/StatusBadges";
 import { activeRules, dealCommissionPct, resolveCommission } from "@/lib/commission";
 import { getActiveMembership, requireUser } from "@/lib/authz";
-import { partyLabel, partySelect } from "@/lib/chat";
+import { partyAvatar, partyLabel, partySelect } from "@/lib/chat";
 import { db } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
 import { visibleConversations } from "@/lib/scope";
@@ -56,15 +56,31 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
   const othersLastRead = otherSide.reduce<Date | null>((acc, p) => (p.lastReadAt && (!acc || p.lastReadAt > acc) ? p.lastReadAt : acc), null);
   const lastMine = [...c.messages].reverse().find((msg) => msg.senderId === user.id);
 
+  const avatar = (senderId: string | null) => {
+    const p = senderId ? byUser.get(senderId) : null;
+    const a = p ? partyAvatar(p, mySide, user.id) : { src: null, initials: "?", name: "" };
+    return (
+      <span title={a.name} className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-white sm:size-11">
+        {a.src ? (
+          // eslint-disable-next-line @next/next/no-img-element -- uploaded logos and photos
+          <img src={a.src} alt={a.name} className="absolute left-1.5 top-1.5 h-[calc(100%-12px)] w-[calc(100%-12px)] object-contain" />
+        ) : (
+          <span className="text-xs font-extrabold text-[#10284a]">{a.initials}</span>
+        )}
+      </span>
+    );
+  };
+
+  // Fixed to the screen height: the messages scroll inside, the page itself stays put.
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-      <Card className="flex min-h-[70dvh] flex-col">
+    <div className="grid grid-cols-1 gap-4 xl:-mb-6 xl:h-[calc(100dvh-92px)] xl:min-h-[520px] xl:grid-cols-[minmax(0,1fr)_360px] xl:grid-rows-1">
+      <Card className="flex h-[calc(100dvh-92px)] min-h-[460px] flex-col overflow-hidden xl:h-full xl:min-h-0">
         <CardHeader
           title={c.subject}
           text={others.map((p) => partyLabel(p, mySide, user.id)).join(", ")}
           action={
             canInvoice ? (
-              <a href="#invoice" className="inline-flex h-9 items-center gap-2 rounded-full bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent-hover">
+              <a href="#invoice" className="hidden h-9 items-center gap-2 rounded-full sm:inline-flex bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent-hover">
                 <Icon name="invoice" size={16} /> {ka.invoice.composerButton}
               </a>
             ) : deal?.dealSide === "BUYER" ? (
@@ -72,15 +88,16 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
             ) : null
           }
         />
-        <div className="flex-1 space-y-3 overflow-y-auto bg-canvas/40 px-4 py-5 sm:px-5">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-canvas/40 px-4 py-5 sm:px-5">
           {c.messages.length === 0 && <p className="text-center text-sm text-muted">{ka.chat.noMessages}</p>}
           {c.messages.map((msg) => {
             if (msg.kind === "TERMS" && msg.fileUrl?.startsWith("/app/invoices/")) {
               const mine = msg.senderId === user.id;
               const invId = msg.fileUrl.split("/").pop();
               return (
-                <div key={msg.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                  <div className="w-full max-w-sm rounded-xl border-2 border-accent bg-surface p-4 shadow-card">
+                <div key={msg.id} className={`flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
+                  {avatar(msg.senderId)}
+                  <div className="w-full min-w-0 max-w-sm rounded-xl border-2 border-accent bg-surface p-4 shadow-card">
                     <div className="flex items-center gap-3">
                       <span className="grid size-10 place-items-center rounded-lg bg-accent/15 text-accent"><Icon name="invoice" /></span>
                       <div>
@@ -107,8 +124,9 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
             const mine = msg.senderId === user.id;
             const sender = msg.senderId ? byUser.get(msg.senderId) : null;
             return (
-              <div key={msg.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[85%] rounded-xl px-4 py-2.5 sm:max-w-[70%] ${mine ? "bg-accent text-on-accent" : "border border-line bg-surface"}`}>
+              <div key={msg.id} className={`flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
+                {avatar(msg.senderId)}
+                <div className={`min-w-0 max-w-[80%] rounded-xl px-4 py-2.5 sm:max-w-[70%] ${mine ? "bg-accent text-on-accent" : "border border-line bg-surface"}`}>
                   {!mine && sender && <div className="mb-0.5 text-xs font-medium text-accent-strong">{partyLabel(sender, mySide, user.id)}</div>}
                   {msg.body && <p className="whitespace-pre-line break-words text-sm">{msg.body}</p>}
                   {msg.kind === "FILE" && (
@@ -126,15 +144,15 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
           })}
           <ChatLive conversationId={c.id} lastMessageId={c.messages.at(-1)?.id ?? null} />
         </div>
-        <div className="border-t border-line p-3 sm:p-4">
+        <div className="max-h-[60%] shrink-0 overflow-y-auto border-t border-line p-3 sm:p-4">
           <ActionForm action={sendMessageAction} resetOnSuccess showSuccess={false} className="space-y-2">
             <input type="hidden" name="conversationId" value={c.id} />
             <label htmlFor="body" className="sr-only">{ka.chat.placeholder}</label>
-            <Textarea name="body" rows={2} maxLength={5000} placeholder={ka.chat.placeholder} />
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="flex min-w-0 items-center gap-2 text-xs text-muted">
+            <Textarea name="body" rows={1} maxLength={5000} placeholder={ka.chat.placeholder} />
+            <div className="flex items-center justify-between gap-2">
+              <label className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-xs text-muted [&_label]:min-w-0 [&_label]:overflow-hidden [&_label>*]:whitespace-nowrap">
                 <span className="sr-only">{ka.chat.attach}</span>
-                <Input name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="h-9 max-w-64 pt-1.5 text-xs" title={ka.chat.attachHint} />
+                <Input name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="h-9 w-full max-w-72 pt-1.5 text-xs" title={ka.chat.attachHint} />
               </label>
               <SubmitButton>{ka.chat.send}</SubmitButton>
             </div>
@@ -155,7 +173,7 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
         </div>
       </Card>
 
-      <aside className="space-y-6">
+      <aside className="space-y-4 xl:min-h-0 xl:overflow-y-auto">
         <Card>
           <CardHeader title={ka.sgba.dealPanel} text={ka.sgba.dealPanelText} />
           <CardBody>

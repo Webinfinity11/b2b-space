@@ -6,7 +6,7 @@ import { ka } from "@/i18n/ka";
 import { getTheme } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: { default: ka.meta.title, template: `%s — ${ka.brand}` },
+  title: { default: ka.meta.title, template: `%s - ${ka.brand}` },
   description: ka.meta.description,
 };
 

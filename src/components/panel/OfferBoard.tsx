@@ -25,7 +25,7 @@ export function OfferBoard({ sections, respondAs, ownSlug, children, footer }: {
 
   return (
     <div className={`grid items-start gap-4 ${open ? "lg:grid-cols-[minmax(0,1.55fr)_minmax(360px,1fr)]" : ""}`}>
-      <section className="min-w-0 rounded-[28px] bg-surface p-4 sm:p-5">
+      <section className="min-w-0">
         {children}
         {sections.map((s, i) => (
           <div key={s.title ?? i} className={i > 0 ? "mt-8" : ""}>
@@ -39,7 +39,7 @@ export function OfferBoard({ sections, respondAs, ownSlug, children, footer }: {
                 )}
               </div>
             )}
-            <div className={`grid gap-3 sm:grid-cols-2 ${open ? "" : "lg:grid-cols-3"}`}>
+            <div className={`grid gap-4 sm:grid-cols-2 ${open ? "" : "xl:grid-cols-3"}`}>
               {s.offers.map((o) => (
                 <OfferTile key={o.id} offer={o} selected={o.id === openId} onOpen={() => setOpenId(o.id)} />
               ))}
@@ -50,7 +50,7 @@ export function OfferBoard({ sections, respondAs, ownSlug, children, footer }: {
       </section>
 
       {open && (
-        <aside role="region" aria-labelledby="offer-details-title" className="fixed inset-0 z-50 overflow-y-auto bg-surface p-6 lg:sticky lg:inset-auto lg:top-4 lg:z-10 lg:max-h-[calc(100dvh-32px)] lg:rounded-[28px]">
+        <aside role="region" aria-labelledby="offer-details-title" className="fixed inset-0 z-50 overflow-y-auto bg-surface p-6 lg:sticky lg:inset-auto lg:top-[76px] lg:z-10 lg:max-h-[calc(100dvh-92px)] lg:rounded-[14px] lg:border lg:border-line">
           <OfferDetails offer={open} respondAs={respondAs} ownSlug={ownSlug} onClose={() => setOpenId(null)} />
         </aside>
       )}

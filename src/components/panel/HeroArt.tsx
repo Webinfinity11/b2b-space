@@ -37,7 +37,7 @@ export function HeroArt({ data }: { data: HeroData }) {
           <linearGradient id="hero-base" x1="0" x2="1" y1="0" y2="1">
             <stop offset="0" stopColor="#0a1650" />
             <stop offset="0.55" stopColor="#12308f" />
-            <stop offset="1" stopColor="#1d45d1" />
+            <stop offset="1" stopColor="#143560" />
           </linearGradient>
           <radialGradient id="hero-glow" cx="0.82" cy="0.05" r="0.5">
             <stop offset="0" stopColor="#8fb0ff" stopOpacity="0.22" />

@@ -47,7 +47,7 @@ export default async function AdminOfferPage({ params }: PageProps<"/admin/offer
             <p className="whitespace-pre-line leading-relaxed text-secondary">{o.description}</p>
             <dl className="grid gap-3 sm:grid-cols-3">
               <div><dt className="text-xs text-muted">{s.specialCondition}</dt><dd className="font-semibold">{o.perk || price}</dd></div>
-              <div><dt className="text-xs text-muted">{s.forWhom}</dt><dd>{o.audience || "—"}</dd></div>
+              <div><dt className="text-xs text-muted">{s.forWhom}</dt><dd>{o.audience || "-"}</dd></div>
               <div><dt className="text-xs text-muted">{s.nav.deals}</dt><dd>{deals}</dd></div>
             </dl>
             <p className="text-xs text-muted">{o.author.email}</p>

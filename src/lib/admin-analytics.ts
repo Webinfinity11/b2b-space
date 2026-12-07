@@ -71,7 +71,7 @@ export async function industryAnalytics(f: ReturnType<typeof readCompanyFilter>)
       const top = cc.category.parent ?? cc.category;
       tops.set(top.id, top.name);
     }
-    if (tops.size === 0) tops.set("—", ka.analyticsFilter.other);
+    if (tops.size === 0) tops.set("-", ka.analyticsFilter.other);
     for (const [id, name] of tops) {
       const r = rows.get(id) ?? { name, companies: 0, members: 0, offers: 0, requests: 0, turnover: 0, commission: 0 };
       add(r, v);

@@ -72,7 +72,7 @@ export function renderInvoicePdf(inv: PdfInvoice): Promise<Buffer> {
   doc.fillColor(MUTED).font("r").fontSize(9);
   const meta: [string, string][] = [
     [i.issuedAt, formatDate(inv.issuedAt)],
-    [i.dueDate, inv.dueDate ? formatDate(inv.dueDate) : "—"],
+    [i.dueDate, inv.dueDate ? formatDate(inv.dueDate) : "-"],
     [i.dealRef, inv.dealRefText ?? `${t.version(inv.snapshot.deal.versionNumber)} · ${inv.snapshot.deal.dealTermsId}`],
   ];
   if (inv.correctsNumber) meta.push([i.correctsLabelPdf, inv.correctsNumber]);

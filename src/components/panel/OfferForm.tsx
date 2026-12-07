@@ -51,7 +51,7 @@ export function OfferForm({
   const f = ka.offerForm;
   const categoryOptions = categories.flatMap((root) => [
     { value: root.id, label: root.name },
-    ...root.children.map((c) => ({ value: c.id, label: `— ${c.name}` })),
+    ...root.children.map((c) => ({ value: c.id, label: `- ${c.name}` })),
   ]);
   const isDraft = !defaults.status || defaults.status === "DRAFT";
 
@@ -69,7 +69,7 @@ export function OfferForm({
             <Textarea name="description" defaultValue={defaults.description} rows={6} maxLength={5000} required />
           </Field>
           <Field label={f.category} name="categoryId">
-            <Select name="categoryId" defaultValue={defaults.categoryId} placeholder="—" options={categoryOptions} />
+            <Select name="categoryId" defaultValue={defaults.categoryId} placeholder="-" options={categoryOptions} />
           </Field>
           <Field label={f.itemKind} name="itemKind">
             <Select name="itemKind" defaultValue={defaults.itemKind ?? "PRODUCT"} options={opts(ka.enums.itemKind)} />
@@ -115,7 +115,7 @@ export function OfferForm({
             <Input name="priceMax" inputMode="decimal" defaultValue={defaults.priceMax} placeholder="0.00" />
           </Field>
           <Field label={f.currency} name="currency" optional>
-            <Select name="currency" defaultValue={defaults.currency ?? "GEL"} placeholder="—" options={CURRENCIES.map((c) => ({ value: c, label: c }))} />
+            <Select name="currency" defaultValue={defaults.currency ?? "GEL"} placeholder="-" options={CURRENCIES.map((c) => ({ value: c, label: c }))} />
           </Field>
           <Field label={f.quantity} name="quantity" optional>
             <Input name="quantity" inputMode="decimal" defaultValue={defaults.quantity} />

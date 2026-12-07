@@ -4,10 +4,9 @@ import { requireAdmin } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { Shell, type NavGroup } from "@/components/panel/Shell";
 import { Topbar } from "@/components/panel/Topbar";
-import { AdminNav } from "@/components/panel/AdminNav";
 
 export const metadata: Metadata = {
-  title: { default: ka.admin.title, template: `%s — ${ka.admin.title}` },
+  title: { default: ka.admin.title, template: `%s - ${ka.admin.title}` },
   robots: { index: false, follow: false },
 };
 
@@ -25,13 +24,15 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   ]);
   const groups: NavGroup[] = [
     {
+      compact: true,
       items: [
-        { href: "/admin", short: "მიმოხილვა", label: ka.admin.overview, icon: "home" },
-        { href: "/admin/offers", short: "შეთავაზებები", label: ka.admin.offers, icon: "tag" },
-        { href: "/admin/registrations", short: "რეგისტრაციები", label: ka.sgba.approvalsTitle, badge: pendingUsers, icon: "inbox" },
+        { href: "/admin", label: ka.admin.overview, icon: "home" },
+        { href: "/admin/offers", label: ka.admin.offers, icon: "tag" },
+        { href: "/admin/registrations", label: ka.sgba.approvalsTitle, badge: pendingUsers, icon: "inbox" },
       ],
     },
     {
+      compact: true,
       title: ka.admin.companies,
       items: [
         { href: "/admin/companies", label: ka.admin.companies, badge: pending, icon: "building" },
@@ -41,27 +42,30 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       ],
     },
     {
+      compact: true,
       title: "მოდერაცია",
       items: [
-        { href: "/admin/conversations", short: "მოლაპარაკებები", label: ka.admin.conversations, icon: "chat" },
-        { href: "/admin/campaigns", short: "კამპანიები", label: ka.sgba.campAdminTitle, badge: newCampaigns, icon: "trend" },
-        { href: "/admin/reports", short: "საჩივრები", label: ka.reports.adminTitle, badge: openReports, icon: "shield" },
+        { href: "/admin/conversations", label: ka.admin.conversations, icon: "chat" },
+        { href: "/admin/campaigns", label: ka.sgba.campAdminTitle, badge: newCampaigns, icon: "trend" },
+        { href: "/admin/reports", label: ka.reports.adminTitle, badge: openReports, icon: "shield" },
       ],
     },
     {
+      compact: true,
       title: ka.admin.financeGroup,
       items: [
         { href: "/admin/invoices", label: ka.admin.invoices, icon: "invoice" },
-        { href: "/admin/commissions", short: "საკომისიოები", label: ka.sgba.commissionsAdmin, icon: "check" },
-        { href: "/admin/finance", short: "ფინანსები", label: ka.admin.finance, icon: "chart" },
-        { href: "/admin/analytics", short: "ანალიტიკა", label: ka.analyticsFilter.adminTitle, icon: "trend" },
+        { href: "/admin/commissions", label: ka.sgba.commissionsAdmin, icon: "check" },
+        { href: "/admin/finance", label: ka.admin.finance, icon: "chart" },
+        { href: "/admin/analytics", label: ka.analyticsFilter.adminTitle, icon: "trend" },
       ],
     },
     {
+      compact: true,
       title: ka.admin.systemGroup,
       items: [
         { href: "/admin/settings", label: ka.settings.title, icon: "settings" },
-        { href: "/admin/audit-log", short: "ჟურნალი", label: ka.admin.auditLog, icon: "list" },
+        { href: "/admin/audit-log", label: ka.admin.auditLog, icon: "list" },
       ],
     },
   ];
@@ -69,20 +73,10 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     <Shell
       variant="admin"
       homeHref="/admin"
+      label={ka.admin.panelBadge}
       groups={groups}
       top={
-        <Topbar
-          firstName={admin.firstName}
-          fullName={`${admin.firstName} ${admin.lastName}`}
-          sub={ka.enums.platformRole.ADMIN}
-          unread={0}
-          searchAction="/admin/companies"
-          center={<AdminNav groups={groups} />}
-          notificationsHref={null}
-          profileHref="/admin"
-          label={ka.admin.panelBadge}
-          searchPlaceholder={ka.top.adminSearch}
-        />
+        <Topbar admin fullName={`${admin.firstName} ${admin.lastName}`} title={`${admin.firstName} ${admin.lastName}`} sub={ka.enums.platformRole.ADMIN} unread={0} />
       }
     >
       {children}

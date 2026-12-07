@@ -35,7 +35,7 @@ export function CompanyFilterBar({
     <form action={action} className="mb-6 rounded-[16px] border border-line bg-surface p-4">
       <p className="mb-3 text-sm font-semibold">{t.title}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {sel("industry", t.industry, industries.flatMap((r) => [{ value: r.id, label: r.name }, ...r.children.map((c) => ({ value: c.id, label: `— ${c.name}` }))]))}
+        {sel("industry", t.industry, industries.flatMap((r) => [{ value: r.id, label: r.name }, ...r.children.map((c) => ({ value: c.id, label: `- ${c.name}` }))]))}
         {sel("size", t.size, Object.entries(ka.sgba.sizes).map(([value, label]) => ({ value, label })))}
         {sel("city", t.city, CITIES.map((c) => ({ value: c, label: c })))}
         {sel("role", t.role, Object.entries(ka.sgba.roles).map(([value, label]) => ({ value, label })))}

@@ -119,7 +119,7 @@ export async function registerAction(_: FormState, formData: FormData): Promise<
       return u;
     });
     await audit({ actorId: user.id, action: "auth.register", entityType: "User", entityId: user.id, metadata: { company: c.legalName } });
-    await notifyAdminsOfRegistration(`${c.legalName} — ${d.firstName} ${d.lastName}`, d.email);
+    await notifyAdminsOfRegistration(`${c.legalName} - ${d.firstName} ${d.lastName}`, d.email);
     await sendRegistrationEmail(d.email, ka.welcome.pendingText, "/login");
     redirect("/login?registered=1");
   }

@@ -13,7 +13,7 @@ import { PageHeader, SectionTitle } from "@/components/ui/Card";
 
 export const metadata: Metadata = { title: ka.sgba.nav.campaigns };
 
-const ACCENT: Record<string, string> = { violet: "#6b46a3", blue: "#1d45d1", gold: "#b7791f", teal: "#0f8a8a" };
+const ACCENT: Record<string, string> = { violet: "#6b46a3", blue: "#143560", gold: "#b7791f", teal: "#0f8a8a" };
 
 export default async function CampaignsPage() {
   const user = await requireUser("/app/campaigns");

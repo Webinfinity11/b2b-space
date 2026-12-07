@@ -8,24 +8,27 @@
   --color-navy: #ffffff;
   --color-navy-2: #ffffff;
   --color-navy-3: #f1f5ff;
-  --color-canvas: #fbfcff;
+  --color-canvas: #eef3f9;
+  /* left menu of the workspace */
+  --color-side: #10284a;
+  --color-side-active: #234a7e;
   --color-surface: #ffffff;
-  --color-surface-2: #f5f7fc;
-  --color-accent: #1d45d1;
-  --color-accent-strong: #1d45d1;
-  --color-accent-hover: #1638b0;
+  --color-surface-2: #f3f6fb;
+  --color-accent: #143560;
+  --color-accent-strong: #143560;
+  --color-accent-hover: #0d2545;
   --color-on-accent: #ffffff;
   --color-brand-soft: #8ec5ed;
-  --color-blue: #1d45d1;
-  --color-blue-soft: #eaf0ff;
+  --color-blue: #143560;
+  --color-blue-soft: #e7eef8;
   --color-blue-soft-2: #e9f0fd;
   --color-line-strong: #cfdaed;
   --color-violet: #6b46a3;
   --color-gold: #b7791f;
-  --color-ink: #0b1225;
+  --color-ink: #10233e;
   --color-secondary: #46516b;
   --color-muted: #79839a;
-  --color-line: #dce4f2;
+  --color-line: #dde5f0;
   --color-success: #20815d;
   --color-warning: #b26f12;
   --color-danger: #e5484d;
@@ -33,9 +36,9 @@
   --color-deep: #0b1225;
   --color-card: #ffffff;
   --color-field: #ffffff;
-  --color-chip: #f1f5ff;
+  --color-chip: #eef3fa;
 
-  --radius-card: 13px;
+  --radius-card: 12px;
   --shadow-card: 0 14px 40px rgb(33 55 105 / 0.06);
   --container-site: 1240px;
 }
@@ -110,6 +113,8 @@ input[type="radio"] {
 /* ───────────── Dark theme (toggle in the top bar; stored in the b2b_theme cookie) ───────────── */
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --color-side: #0d1528;
+  --color-side-active: #24407a;
   --color-navy: #111a2e;
   --color-navy-2: #111a2e;
   --color-navy-3: #18233c;
@@ -207,12 +212,11 @@ select option { color: var(--color-ink); background: var(--color-surface); }
 @media (prefers-reduced-motion: reduce) { .hero-bar { animation: none; } }
 
 /* Member workspace (not admin): softer, rounder cards to match the offers page. */
-.member .ui-card { border-radius: 20px; }
+.member .ui-card { border-radius: 12px; }
 .member .form-page .ui-card-head { padding: 16px 22px; }
 .member .form-page .ui-card-head h2 { font-size: 15px; }
 .member .form-page .ui-card-body { padding: 22px; }
-.member .form-page :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { border-radius: 12px; }
+.member .form-page :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { border-radius: 10px; }
 
-/* Admin panel shares the member look; its own panels get the same rounding. */
-.admin [class~="rounded-[13px]"] { border-radius: 20px; }
+/* Admin panel shares the member look. */
 .admin thead th { font-weight: 700; color: var(--color-secondary); }

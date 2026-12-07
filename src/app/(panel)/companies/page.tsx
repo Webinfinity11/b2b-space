@@ -7,6 +7,7 @@ import { CITIES } from "@/lib/cities";
 import { pageParam, param } from "@/lib/params";
 import { companyName, getCategoryTree, searchCompanies } from "@/lib/public";
 import { Icon } from "@/components/ui/Icon";
+import { stockCover } from "@/lib/cover";
 import { PageHeader } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
 import { controlClass } from "@/components/ui/styles";
@@ -76,16 +77,21 @@ export default async function BusinessesPage({ searchParams }: PageProps<"/compa
           {result.items.map((c) => {
             const name = companyName(c);
             const abbr = name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2).toUpperCase();
-            const industry = c.categories[0]?.category.name ?? c.customCategory ?? "—";
+            const industry = c.categories[0]?.category.name ?? c.customCategory ?? "-";
             const self = c.id === m?.companyId;
             return (
-              <article key={c.id} className="flex flex-col rounded-[13px] border border-line bg-surface p-4 transition hover:border-accent/40">
-                <div className="flex items-start justify-between gap-3">
+              <article key={c.id} className="flex flex-col overflow-hidden rounded-[14px] border border-line bg-surface transition hover:border-accent/50">
+                <div className="relative aspect-[3/1] shrink-0 bg-surface-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- company cover */}
+                  <img src={c.coverUrl || stockCover(c.id)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                <div className="relative -mt-11 flex items-end justify-between gap-3">
                   {c.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element -- uploaded logos
                     <img src={c.logoUrl} alt="" className="h-14 w-28 rounded-[12px] border border-line bg-white object-contain p-1" />
                   ) : (
-                    <span className="grid size-12 place-items-center rounded-[12px] bg-blue-soft text-sm font-bold text-accent">{abbr}</span>
+                    <span className="grid h-14 w-28 place-items-center rounded-[12px] border border-line bg-white text-sm font-bold text-accent">{abbr}</span>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#e3f4ec] px-2.5 py-1 text-[11px] font-semibold text-[#20815d]">
                     <Icon name="check" size={12} /> {ka.sgba.verified}
@@ -111,7 +117,7 @@ export default async function BusinessesPage({ searchParams }: PageProps<"/compa
                     {ka.sgba.profile}
                   </Link>
                   {self || !canMessage ? (
-                    <span className="grid h-10 place-items-center rounded-[10px] bg-chip text-xs text-muted">{self ? ka.sgba.selfCompany : "—"}</span>
+                    <span className="grid h-10 place-items-center rounded-[10px] bg-chip text-xs text-muted">{self ? ka.sgba.selfCompany : "-"}</span>
                   ) : (
                     <form action={startCompanyChatAction}>
                       <input type="hidden" name="companyId" value={c.id} />
@@ -120,6 +126,7 @@ export default async function BusinessesPage({ searchParams }: PageProps<"/compa
                       </button>
                     </form>
                   )}
+                </div>
                 </div>
               </article>
             );

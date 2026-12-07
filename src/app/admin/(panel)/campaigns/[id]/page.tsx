@@ -67,7 +67,7 @@ export default async function AdminCampaignPage({ params }: PageProps<"/admin/ca
           <Card>
             <CardHeader title={c.applicant} />
             <CardBody className="text-sm">
-              <div className="font-medium">{requester ? `${requester.firstName} ${requester.lastName}` : "—"}</div>
+              <div className="font-medium">{requester ? `${requester.firstName} ${requester.lastName}` : "-"}</div>
               <div className="text-muted">{requester?.email}{requester?.phone ? ` · ${requester.phone}` : ""}</div>
               <Link href={`/admin/companies/${r.company.id}`} className="mt-2 inline-block text-accent-strong hover:underline">{companyName(r.company)} →</Link>
             </CardBody>

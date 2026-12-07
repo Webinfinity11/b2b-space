@@ -39,19 +39,19 @@ export function AuthCard({
 }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-      <section className="relative hidden overflow-hidden bg-gradient-to-br from-blue-soft to-blue-soft-2 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:px-14 lg:py-12 xl:px-20">
-        <Link href="/" className="flex items-center gap-3 text-ink">
-          <BrandMarkSvg />
+      <section className="relative hidden overflow-hidden bg-side text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:px-14 lg:py-12 xl:px-20">
+        <Link href="/" className="relative z-10 flex items-center gap-3 [&_span]:text-white">
+          <BrandMarkSvg className="h-[42px] w-[31px] [&_path]:fill-white [&_path:nth-child(even)]:opacity-60" />
           <Wordmark size="lg" />
         </Link>
         <div className="relative z-10 max-w-xl">
-          <p className="text-xs font-bold tracking-[0.2em] text-accent">{hero.eyebrow}</p>
-          <h1 className="mt-4 text-[36px] font-bold leading-[1.2] tracking-[-1px] text-ink xl:text-[44px]">{hero.title}</h1>
-          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-secondary">{hero.text}</p>
-          <ul className="mt-8 grid gap-3 text-sm text-ink">
+          <p className="text-xs font-bold tracking-[0.2em] text-white/70">{hero.eyebrow}</p>
+          <h1 className="mt-4 text-[36px] font-bold leading-[1.2] tracking-[-1px] text-white xl:text-[44px]">{hero.title}</h1>
+          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/80">{hero.text}</p>
+          <ul className="mt-8 grid gap-3 text-sm text-white">
             {hero.points.map((p) => (
               <li key={p} className="flex items-center gap-3">
-                <span className="grid size-7 place-items-center rounded-full bg-surface text-accent shadow-[0_4px_12px_rgb(33_55_105/0.08)]">
+                <span className="grid size-7 place-items-center rounded-full bg-white/15 text-white">
                   <Icon name="check" size={15} />
                 </span>
                 {p}
@@ -59,11 +59,11 @@ export function AuthCard({
             ))}
           </ul>
         </div>
-        <p className="flex items-center gap-2 text-xs text-muted">
+        <p className="relative z-10 flex items-center gap-2 text-xs text-white/70">
           <Icon name="shield" size={14} /> {ka.sgba.secure}
         </p>
-        {/* Faint brand mark as decoration */}
-        <BrandMarkSvg className="pointer-events-none absolute -bottom-16 -right-10 h-[340px] w-[260px] opacity-[0.07]" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- artwork from the design */}
+        <img src="/images/tbilisi.webp" alt="" className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] w-full object-cover opacity-35 [mask-image:linear-gradient(to_bottom,transparent,black_60%)]" />
       </section>
 
       <section className="relative flex justify-center px-4 py-10 sm:px-8 lg:items-center lg:py-14">

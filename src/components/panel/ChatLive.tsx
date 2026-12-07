@@ -13,7 +13,9 @@ export function ChatLive({ conversationId, lastMessageId, intervalMs = 5000 }: {
   const bottom = useRef<HTMLDivElement>(null);
   useEffect(() => {
     markConversationReadAction(conversationId).catch(() => {});
-    bottom.current?.scrollIntoView({ block: "end" });
+    // Scroll only the message list to the newest message, never the page.
+    const list = bottom.current?.parentElement;
+    if (list) list.scrollTop = list.scrollHeight;
   }, [conversationId, lastMessageId]);
   useEffect(() => {
     const t = setInterval(() => {

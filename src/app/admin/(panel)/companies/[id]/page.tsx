@@ -143,7 +143,7 @@ export default async function AdminCompanyPage({ params }: PageProps<"/admin/com
                 <Field label={ka.admin.newStatus} name="status">
                   <Select
                     name="status"
-                    placeholder="—"
+                    placeholder="-"
                     options={STATUSES.filter((s) => s !== c.verificationStatus).map((s) => ({ value: s, label: ka.enums.verificationStatus[s] }))}
                   />
                 </Field>
