@@ -1,5 +1,5 @@
 /**
- * LOCAL ONLY: the seven launch companies with logo, one offer, an owner login each, and sample negotiations.
+ * The seven launch companies with logo, one offer, an owner login each, and sample negotiations.
  * Run on a freshly seeded database: npx tsx prisma/seed-launch.ts
  * Logins are written to storage/launch/logins.txt (not in git).
  */
@@ -11,8 +11,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { DEFAULT_PERMISSIONS } from "../src/lib/permissions";
 
-// The sample negotiations are invented, so they must never reach the live database.
-if (!/@(127\.0\.0\.1|localhost)[:/]/.test(process.env.DATABASE_URL ?? "")) throw new Error("seed-launch runs only against a local database");
+// Sample negotiations are invented: a live database needs an explicit ALLOW_LIVE=1 (used once, 2026-12-07, at the owner's request).
+if (process.env.ALLOW_LIVE !== "1" && !/@(127.0.0.1|localhost)[:/]/.test(process.env.DATABASE_URL ?? "")) throw new Error("seed-launch needs ALLOW_LIVE=1 outside a local database");
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL, max: 1 }) });
 

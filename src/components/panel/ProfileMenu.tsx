@@ -91,7 +91,7 @@ export function ProfileMenu({
             </>
           )}
           <div className="my-1 h-px bg-line" />
-          <Link href="/app/notifications" onClick={() => setOpen(false)} className={`${item} sm:hidden ${profileHref === "/admin" ? "hidden" : ""}`}>
+          <Link href="/app/notifications" onClick={() => setOpen(false)} className={`${item} sm:hidden ${profileHref === "/admin/profile" ? "hidden" : ""}`}>
             {ka.panel.notifications} <Icon name="bell" size={15} />
           </Link>
           {links.map((l) => (

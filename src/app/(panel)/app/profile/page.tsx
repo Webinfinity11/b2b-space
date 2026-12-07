@@ -89,6 +89,7 @@ export default async function ProfilePage() {
               </ActionForm>
             </CardBody>
           </Card>
+          {user.platformRole !== "ADMIN" && (
           <Card>
             <CardHeader title={ka.profile.memberships} />
             <CardBody>
@@ -112,6 +113,7 @@ export default async function ProfilePage() {
               )}
             </CardBody>
           </Card>
+          )}
         </div>
       </div>
     </>

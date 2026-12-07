@@ -32,6 +32,7 @@ export async function updateProfileAction(_: FormState, formData: FormData): Pro
   await db.user.update({ where: { id: user.id }, data: { ...parsed.data, ...(avatarUrl ? { avatarUrl } : removeAvatar ? { avatarUrl: null } : {}) } });
   if ((avatarUrl || removeAvatar) && before?.avatarUrl) await deletePublicFile(before.avatarUrl);
   revalidatePath("/app", "layout");
+  revalidatePath("/admin", "layout");
   return { ok: true, message: ka.common.saved };
 }
 

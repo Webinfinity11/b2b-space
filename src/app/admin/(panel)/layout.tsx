@@ -65,6 +65,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       title: ka.admin.systemGroup,
       items: [
         { href: "/admin/settings", label: ka.settings.title, icon: "settings" },
+        { href: "/admin/profile", label: ka.panel.profile, icon: "user" },
         { href: "/admin/audit-log", label: ka.admin.auditLog, icon: "list" },
       ],
     },

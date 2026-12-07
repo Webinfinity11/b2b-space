@@ -25,6 +25,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
   const canFinance = !active || hasPermission(active, "finance.view") || hasPermission(active, "invoices.view");
   const owner = active?.role === "OWNER";
   const groups: NavGroup[] = [
+    ...(user.platformRole === "ADMIN" ? [{ items: [{ href: "/admin", label: ka.admin.panelBadge, icon: "shield" as const }] }] : []),
     {
       items: [
         { href: "/app", label: n.home, icon: "home" },

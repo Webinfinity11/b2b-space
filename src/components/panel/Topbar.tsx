@@ -56,7 +56,7 @@ export function Topbar({
             <span aria-hidden="true" className="mx-1 hidden h-7 w-px bg-line sm:block" />
           </>
         )}
-        <ProfileMenu initials={initials} fullName={fullName} sub={sub} title={title} profileHref={admin ? "/admin" : "/app/profile"} avatarUrl={avatarUrl} companies={companies} activeCompanyId={activeCompanyId} links={companyLinks} />
+        <ProfileMenu initials={initials} fullName={fullName} sub={sub} title={title} profileHref={admin ? "/admin/profile" : "/app/profile"} avatarUrl={avatarUrl} companies={companies} activeCompanyId={activeCompanyId} links={companyLinks} />
       </div>
     </>
   );
