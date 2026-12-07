@@ -25,7 +25,6 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
   const canFinance = !active || hasPermission(active, "finance.view") || hasPermission(active, "invoices.view");
   const owner = active?.role === "OWNER";
   const groups: NavGroup[] = [
-    ...(user.platformRole === "ADMIN" ? [{ items: [{ href: "/admin", label: ka.admin.panelBadge, icon: "shield" as const }] }] : []),
     {
       items: [
         { href: "/app", label: n.home, icon: "home" },
@@ -65,6 +64,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
       groups={groups}
       top={
         <Topbar
+          switchTo={user.platformRole === "ADMIN" ? { href: "/admin", label: ka.admin.panelBadge } : undefined}
           avatarUrl={user.avatarUrl}
           fullName={`${user.firstName} ${user.lastName}`}
           title={active ? companyName(active.company) : `${user.firstName} ${user.lastName}`}

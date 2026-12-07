@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WomenBanner } from "@/components/panel/WomenBanner";
 import { ka } from "@/i18n/ka";
 import { getActiveMembership, requireUser } from "@/lib/authz";
 import { otherPartyLabel, partyAvatar, partySelect } from "@/lib/chat";
@@ -108,20 +109,7 @@ export default async function DashboardPage() {
         </nav>
 
         {/* Women's business programme; leads to its offers once the admin has a badge for it. */}
-        <section className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[12px] border border-[#ddd6f0] bg-[#f4f2fb] px-4 py-3.5">
-          <span role="img" aria-label="Women Create Business" className="flex shrink-0 items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element -- vector programme mark */}
-            <img src="/images/women-create-business.svg" alt="" className="h-9 w-auto" />
-            <span aria-hidden="true" className="text-[19px] font-extrabold leading-[1.15] tracking-[-0.3px]">
-              <span className="block text-[#7b46b5]">Women Create</span>
-              <span className="block text-[#2b2466]">Business</span>
-            </span>
-          </span>
-          <p className="min-w-[200px] flex-1 border-[#ddd6f0] text-[13px] leading-relaxed text-[#10233e] sm:border-l sm:pl-5">{banner?.description || s.womenText}</p>
-          <Link href={banner ? `/offers?badge=${banner.id}` : "/app/campaigns"} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[9px] border border-[#143560] bg-white px-4 text-[13px] font-bold text-[#10233e] hover:bg-[#143560] hover:text-white">
-            {s.learnMore} <Icon name="arrow" size={16} />
-          </Link>
-        </section>
+        <WomenBanner description={banner?.description} href={banner ? `/offers?badge=${banner.id}` : "/app/campaigns"} />
 
         <section>
           <div className="mb-3 mt-1 flex flex-wrap items-center justify-between gap-3">
