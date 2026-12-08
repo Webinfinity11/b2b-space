@@ -42,6 +42,7 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
   const deal = await loadDealContext(c.id);
   const canInvoice = Boolean(deal && deal.dealSide === "SELLER" && deal.can("invoices.manage"));
   const offerFull = canInvoice && c.offer ? await db.offer.findUnique({ where: { id: c.offer.id }, select: { title: true, currency: true, priceMin: true, priceType: true } }) : null;
+  const sellerBank = canInvoice && deal?.actingCompanyId ? await db.company.findUnique({ where: { id: deal.actingCompanyId }, select: { bankName: true, iban: true } }) : null;
 
   const me = c.participants.find((p) => p.userId === user.id);
   const mySide = me?.side ?? c.participants.find((p) => p.companyId && p.companyId === m?.companyId)?.side ?? null;
@@ -163,6 +164,8 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
                 conversationId={c.id}
                 currencies={CURRENCIES}
                 defaults={{
+                  bankName: sellerBank?.bankName ?? "",
+                  iban: sellerBank?.iban ?? "",
                   name: offerFull?.title.replace(/\s*\(დემო\)$/, "") ?? "",
                   currency: offerFull?.currency ?? "GEL",
                   price: offerFull && (offerFull.priceType === "FIXED" || offerFull.priceType === "FROM") ? (offerFull.priceMin?.toString() ?? "") : "",

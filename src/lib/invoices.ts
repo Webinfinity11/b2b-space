@@ -14,6 +14,9 @@ export type InvoiceParty = {
   address: string | null;
   email: string | null;
   phone: string | null;
+  /** Seller only; absent on invoices issued before bank details existed. */
+  bankName?: string | null;
+  iban?: string | null;
 };
 
 export type InvoiceSnapshot = {
@@ -55,6 +58,11 @@ async function party(client: Client, companyId: string | null, userId: string): 
   };
 }
 
+async function bankDetails(client: Client, companyId: string | null) {
+  if (!companyId) return {};
+  return client.company.findUniqueOrThrow({ where: { id: companyId }, select: { bankName: true, iban: true } });
+}
+
 /** Frozen copy of both parties' legal data at the moment the invoice is created. */
 export async function buildInvoiceSnapshot(
   deal: Pick<DealTerms, "id" | "conversationId" | "sellerCompanyId" | "sellerUserId" | "buyerCompanyId" | "buyerUserId">,
@@ -63,7 +71,7 @@ export async function buildInvoiceSnapshot(
   client: Client = db,
 ): Promise<InvoiceSnapshot> {
   return {
-    seller: await party(client, deal.sellerCompanyId, deal.sellerUserId),
+    seller: { ...(await party(client, deal.sellerCompanyId, deal.sellerUserId)), ...(await bankDetails(client, deal.sellerCompanyId)) },
     buyer: await party(client, deal.buyerCompanyId, deal.buyerUserId),
     deal: { dealTermsId: deal.id, versionId: version.id, versionNumber: version.versionNumber, conversationId: deal.conversationId },
     deliveryTerms: version.deliveryTerms,

@@ -96,6 +96,8 @@ export function renderInvoicePdf(inv: PdfInvoice): Promise<Buffer> {
       p.registrationNumber ? `${i.regNumber}: ${p.registrationNumber}` : null,
       p.taxNumber ? `${i.taxNumber}: ${p.taxNumber}` : null,
       p.address ? `${i.address}: ${p.address}` : null,
+      p.bankName ? `${ka.companyForm.bankName}: ${p.bankName}` : null,
+      p.iban ? `${ka.companyForm.iban}: ${p.iban}` : null,
     ].filter(Boolean) as string[];
     for (const line of lines) {
       doc.text(line, x, yy, { width: colW });

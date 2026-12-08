@@ -10,12 +10,13 @@ import { Icon } from "@/components/ui/Icon";
 import { formatAmount } from "@/lib/money";
 
 type Row = { name: string; quantity: string; unitPrice: string; unit?: string; description?: string };
+type Defaults = { name: string; currency: string; price: string; bankName?: string; iban?: string };
 const i18n = ka.invoice;
 const num = (s: string) => Number(String(s).replace(",", ".")) || 0;
 const fmt = (n: number, cur: string) => formatAmount(n, cur);
 
 /** Inline "create invoice" for the seller, right in the chat. Sends in one click and stays in the chat. */
-export function InvoiceComposer({ conversationId, currencies, defaults }: { conversationId: string; currencies: string[]; defaults: { name: string; currency: string; price: string } }) {
+export function InvoiceComposer({ conversationId, currencies, defaults }: { conversationId: string; currencies: string[]; defaults: Defaults }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   // Buttons elsewhere on the page link to #invoice to open this form.
@@ -61,6 +62,8 @@ export type InvoiceInitial = {
   dueDate: string;
   paymentTerms: string;
   notes: string;
+  bankName: string;
+  iban: string;
 };
 
 /** Full-page form that issues a corrected invoice replacing `correctsInvoiceId`. */
@@ -72,12 +75,12 @@ export function InvoiceCorrectionForm({ conversationId, correctsInvoiceId, curre
       <Field label={i18n.correctionReason} name="correctionReason">
         <Textarea name="correctionReason" rows={2} maxLength={1000} />
       </Field>
-      <Body currencies={currencies} defaults={{ name: "", currency: initial.currency, price: "" }} initial={initial} submitLabel={i18n.correctionSubmit} />
+      <Body currencies={currencies} defaults={{ name: "", currency: initial.currency, price: "", bankName: initial.bankName, iban: initial.iban }} initial={initial} submitLabel={i18n.correctionSubmit} />
     </ActionForm>
   );
 }
 
-function Body({ currencies, defaults, onClose, initial, submitLabel }: { currencies: string[]; defaults: { name: string; currency: string; price: string }; onClose?: () => void; initial?: InvoiceInitial; submitLabel?: string }) {
+function Body({ currencies, defaults, onClose, initial, submitLabel }: { currencies: string[]; defaults: Defaults; onClose?: () => void; initial?: InvoiceInitial; submitLabel?: string }) {
   const state = useFormState();
   const [rows, setRows] = useState<Row[]>(initial?.rows ?? [{ name: defaults.name, quantity: "1", unitPrice: defaults.price }]);
   const [currency, setCurrency] = useState(initial?.currency ?? defaults.currency);
@@ -137,6 +140,11 @@ function Body({ currencies, defaults, onClose, initial, submitLabel }: { currenc
       <button type="button" onClick={() => setRows((rs) => [...rs, { name: "", quantity: "1", unitPrice: "" }])} className="text-xs font-medium text-accent-strong hover:underline">
         {i18n.composerAddLine}
       </button>
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <input name="bankName" defaultValue={defaults.bankName} maxLength={100} placeholder={ka.companyForm.bankName} aria-label={ka.companyForm.bankName} className={cell} />
+        <input name="iban" defaultValue={defaults.iban} maxLength={60} placeholder={ka.companyForm.iban} aria-label={ka.companyForm.iban} className={cell} />
+      </div>
 
       <details className="rounded-lg bg-surface p-2 text-sm" open={Boolean(initial) || Boolean(tax || delivery || discount)}>
         <summary className="cursor-pointer text-xs text-muted">{i18n.composerMore}</summary>

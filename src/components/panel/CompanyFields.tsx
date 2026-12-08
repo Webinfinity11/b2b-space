@@ -25,7 +25,9 @@ type Defaults = Partial<
     | "contactPhone"
     | "businessRole"
     | "size"
-    | "direction",
+    | "direction"
+    | "bankName"
+    | "iban",
     string | null
   >
 >;
@@ -126,6 +128,18 @@ export function CompanyFields({
           </Field>
           <Field label={f.instagram} name="instagramUrl" optional>
             <Input name="instagramUrl" defaultValue={defaults.instagramUrl} placeholder="https://instagram.com/..." />
+          </Field>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader title={f.bank} text={f.bankText} />
+        <CardBody className="grid gap-4 md:grid-cols-2">
+          <Field label={f.bankName} name="bankName" optional>
+            <Input name="bankName" defaultValue={defaults.bankName} maxLength={100} />
+          </Field>
+          <Field label={f.iban} name="iban" optional>
+            <Input name="iban" defaultValue={defaults.iban} maxLength={60} placeholder="GE00XX0000000000000000" />
           </Field>
         </CardBody>
       </Card>

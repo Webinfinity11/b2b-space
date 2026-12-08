@@ -1,0 +1,1 @@
+ALTER TABLE "Company" ADD COLUMN "bankName" TEXT, ADD COLUMN "iban" TEXT;

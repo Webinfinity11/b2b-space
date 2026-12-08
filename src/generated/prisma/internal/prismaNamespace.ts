@@ -3161,6 +3161,8 @@ export const CompanyScalarFieldEnum = {
   size: 'size',
   direction: 'direction',
   sortOrder: 'sortOrder',
+  bankName: 'bankName',
+  iban: 'iban',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

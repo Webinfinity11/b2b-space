@@ -183,6 +183,9 @@ model Company {
   direction          String?
   /// Position set by the administrator. Empty = after all positioned companies.
   sortOrder          Int?
+  /// Bank details printed on invoices this company issues (never on the public profile).
+  bankName           String?
+  iban               String?
   createdById        String
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt

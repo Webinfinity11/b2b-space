@@ -271,6 +271,8 @@ function Party({ title, p }: { title: string; p: InvoiceParty }) {
       {p.registrationNumber && <div className="text-muted">{i.regNumber}: {p.registrationNumber}</div>}
       {p.taxNumber && <div className="text-muted">{i.taxNumber}: {p.taxNumber}</div>}
       {p.address && <div className="text-muted">{p.address}</div>}
+      {p.bankName && <div className="text-muted">{ka.companyForm.bankName}: {p.bankName}</div>}
+      {p.iban && <div className="font-medium">{ka.companyForm.iban}: {p.iban}</div>}
     </div>
   );
 }

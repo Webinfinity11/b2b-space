@@ -64,6 +64,8 @@ export type CompanyMinAggregateOutputType = {
   size: $Enums.CompanySize | null
   direction: string | null
   sortOrder: number | null
+  bankName: string | null
+  iban: string | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -99,6 +101,8 @@ export type CompanyMaxAggregateOutputType = {
   size: $Enums.CompanySize | null
   direction: string | null
   sortOrder: number | null
+  bankName: string | null
+  iban: string | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -134,6 +138,8 @@ export type CompanyCountAggregateOutputType = {
   size: number
   direction: number
   sortOrder: number
+  bankName: number
+  iban: number
   createdById: number
   createdAt: number
   updatedAt: number
@@ -179,6 +185,8 @@ export type CompanyMinAggregateInputType = {
   size?: true
   direction?: true
   sortOrder?: true
+  bankName?: true
+  iban?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -214,6 +222,8 @@ export type CompanyMaxAggregateInputType = {
   size?: true
   direction?: true
   sortOrder?: true
+  bankName?: true
+  iban?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -249,6 +259,8 @@ export type CompanyCountAggregateInputType = {
   size?: true
   direction?: true
   sortOrder?: true
+  bankName?: true
+  iban?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -371,6 +383,8 @@ export type CompanyGroupByOutputType = {
   size: $Enums.CompanySize
   direction: string | null
   sortOrder: number | null
+  bankName: string | null
+  iban: string | null
   createdById: string
   createdAt: Date
   updatedAt: Date
@@ -429,6 +443,8 @@ export type CompanyWhereInput = {
   size?: Prisma.EnumCompanySizeFilter<"Company"> | $Enums.CompanySize
   direction?: Prisma.StringNullableFilter<"Company"> | string | null
   sortOrder?: Prisma.IntNullableFilter<"Company"> | number | null
+  bankName?: Prisma.StringNullableFilter<"Company"> | string | null
+  iban?: Prisma.StringNullableFilter<"Company"> | string | null
   createdById?: Prisma.StringFilter<"Company"> | string
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -482,6 +498,8 @@ export type CompanyOrderByWithRelationInput = {
   size?: Prisma.SortOrder
   direction?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  iban?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -539,6 +557,8 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   size?: Prisma.EnumCompanySizeFilter<"Company"> | $Enums.CompanySize
   direction?: Prisma.StringNullableFilter<"Company"> | string | null
   sortOrder?: Prisma.IntNullableFilter<"Company"> | number | null
+  bankName?: Prisma.StringNullableFilter<"Company"> | string | null
+  iban?: Prisma.StringNullableFilter<"Company"> | string | null
   createdById?: Prisma.StringFilter<"Company"> | string
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -592,6 +612,8 @@ export type CompanyOrderByWithAggregationInput = {
   size?: Prisma.SortOrder
   direction?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  iban?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -635,6 +657,8 @@ export type CompanyScalarWhereWithAggregatesInput = {
   size?: Prisma.EnumCompanySizeWithAggregatesFilter<"Company"> | $Enums.CompanySize
   direction?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   sortOrder?: Prisma.IntNullableWithAggregatesFilter<"Company"> | number | null
+  bankName?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
+  iban?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   createdById?: Prisma.StringWithAggregatesFilter<"Company"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
@@ -670,6 +694,8 @@ export type CompanyCreateInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -722,6 +748,8 @@ export type CompanyUncheckedCreateInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -774,6 +802,8 @@ export type CompanyUpdateInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -826,6 +856,8 @@ export type CompanyUncheckedUpdateInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -878,6 +910,8 @@ export type CompanyCreateManyInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -913,6 +947,8 @@ export type CompanyUpdateManyMutationInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -947,6 +983,8 @@ export type CompanyUncheckedUpdateManyInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -997,6 +1035,8 @@ export type CompanyCountOrderByAggregateInput = {
   size?: Prisma.SortOrder
   direction?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  iban?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1036,6 +1076,8 @@ export type CompanyMaxOrderByAggregateInput = {
   size?: Prisma.SortOrder
   direction?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  iban?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1071,6 +1113,8 @@ export type CompanyMinOrderByAggregateInput = {
   size?: Prisma.SortOrder
   direction?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  iban?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1438,6 +1482,8 @@ export type CompanyCreateWithoutCreatedByInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CompanyCategoryCreateNestedManyWithoutCompanyInput
@@ -1489,6 +1535,8 @@ export type CompanyUncheckedCreateWithoutCreatedByInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CompanyCategoryUncheckedCreateNestedManyWithoutCompanyInput
@@ -1569,6 +1617,8 @@ export type CompanyScalarWhereInput = {
   size?: Prisma.EnumCompanySizeFilter<"Company"> | $Enums.CompanySize
   direction?: Prisma.StringNullableFilter<"Company"> | string | null
   sortOrder?: Prisma.IntNullableFilter<"Company"> | number | null
+  bankName?: Prisma.StringNullableFilter<"Company"> | string | null
+  iban?: Prisma.StringNullableFilter<"Company"> | string | null
   createdById?: Prisma.StringFilter<"Company"> | string
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -1604,6 +1654,8 @@ export type CompanyCreateWithoutCategoriesInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -1655,6 +1707,8 @@ export type CompanyUncheckedCreateWithoutCategoriesInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1722,6 +1776,8 @@ export type CompanyUpdateWithoutCategoriesInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -1773,6 +1829,8 @@ export type CompanyUncheckedUpdateWithoutCategoriesInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1824,6 +1882,8 @@ export type CompanyCreateWithoutMembersInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -1875,6 +1935,8 @@ export type CompanyUncheckedCreateWithoutMembersInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1942,6 +2004,8 @@ export type CompanyUpdateWithoutMembersInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -1993,6 +2057,8 @@ export type CompanyUncheckedUpdateWithoutMembersInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2044,6 +2110,8 @@ export type CompanyCreateWithoutInvitationsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -2095,6 +2163,8 @@ export type CompanyUncheckedCreateWithoutInvitationsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2162,6 +2232,8 @@ export type CompanyUpdateWithoutInvitationsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -2213,6 +2285,8 @@ export type CompanyUncheckedUpdateWithoutInvitationsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2264,6 +2338,8 @@ export type CompanyCreateWithoutMediaInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -2315,6 +2391,8 @@ export type CompanyUncheckedCreateWithoutMediaInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2382,6 +2460,8 @@ export type CompanyUpdateWithoutMediaInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -2433,6 +2513,8 @@ export type CompanyUncheckedUpdateWithoutMediaInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2484,6 +2566,8 @@ export type CompanyCreateWithoutVerificationDocumentsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -2535,6 +2619,8 @@ export type CompanyUncheckedCreateWithoutVerificationDocumentsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2602,6 +2688,8 @@ export type CompanyUpdateWithoutVerificationDocumentsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -2653,6 +2741,8 @@ export type CompanyUncheckedUpdateWithoutVerificationDocumentsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2704,6 +2794,8 @@ export type CompanyCreateWithoutVerificationDecisionsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -2755,6 +2847,8 @@ export type CompanyUncheckedCreateWithoutVerificationDecisionsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2822,6 +2916,8 @@ export type CompanyUpdateWithoutVerificationDecisionsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -2873,6 +2969,8 @@ export type CompanyUncheckedUpdateWithoutVerificationDecisionsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2924,6 +3022,8 @@ export type CompanyCreateWithoutOffersInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -2975,6 +3075,8 @@ export type CompanyUncheckedCreateWithoutOffersInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3042,6 +3144,8 @@ export type CompanyUpdateWithoutOffersInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -3093,6 +3197,8 @@ export type CompanyUncheckedUpdateWithoutOffersInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3144,6 +3250,8 @@ export type CompanyCreateWithoutResponsesInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -3195,6 +3303,8 @@ export type CompanyUncheckedCreateWithoutResponsesInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3262,6 +3372,8 @@ export type CompanyUpdateWithoutResponsesInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -3313,6 +3425,8 @@ export type CompanyUncheckedUpdateWithoutResponsesInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3364,6 +3478,8 @@ export type CompanyCreateWithoutParticipationsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -3415,6 +3531,8 @@ export type CompanyUncheckedCreateWithoutParticipationsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3482,6 +3600,8 @@ export type CompanyUpdateWithoutParticipationsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -3533,6 +3653,8 @@ export type CompanyUncheckedUpdateWithoutParticipationsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3584,6 +3706,8 @@ export type CompanyCreateWithoutDealsAsSellerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -3635,6 +3759,8 @@ export type CompanyUncheckedCreateWithoutDealsAsSellerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3691,6 +3817,8 @@ export type CompanyCreateWithoutDealsAsBuyerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -3742,6 +3870,8 @@ export type CompanyUncheckedCreateWithoutDealsAsBuyerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3809,6 +3939,8 @@ export type CompanyUpdateWithoutDealsAsSellerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -3860,6 +3992,8 @@ export type CompanyUncheckedUpdateWithoutDealsAsSellerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3922,6 +4056,8 @@ export type CompanyUpdateWithoutDealsAsBuyerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -3973,6 +4109,8 @@ export type CompanyUncheckedUpdateWithoutDealsAsBuyerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4024,6 +4162,8 @@ export type CompanyCreateWithoutApprovalsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -4075,6 +4215,8 @@ export type CompanyUncheckedCreateWithoutApprovalsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4142,6 +4284,8 @@ export type CompanyUpdateWithoutApprovalsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -4193,6 +4337,8 @@ export type CompanyUncheckedUpdateWithoutApprovalsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4244,6 +4390,8 @@ export type CompanyCreateWithoutInvoicesAsSellerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -4295,6 +4443,8 @@ export type CompanyUncheckedCreateWithoutInvoicesAsSellerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4351,6 +4501,8 @@ export type CompanyCreateWithoutInvoicesAsBuyerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -4402,6 +4554,8 @@ export type CompanyUncheckedCreateWithoutInvoicesAsBuyerInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4469,6 +4623,8 @@ export type CompanyUpdateWithoutInvoicesAsSellerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -4520,6 +4676,8 @@ export type CompanyUncheckedUpdateWithoutInvoicesAsSellerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4582,6 +4740,8 @@ export type CompanyUpdateWithoutInvoicesAsBuyerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -4633,6 +4793,8 @@ export type CompanyUncheckedUpdateWithoutInvoicesAsBuyerInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4684,6 +4846,8 @@ export type CompanyCreateWithoutCommissionsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -4735,6 +4899,8 @@ export type CompanyUncheckedCreateWithoutCommissionsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4802,6 +4968,8 @@ export type CompanyUpdateWithoutCommissionsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -4853,6 +5021,8 @@ export type CompanyUncheckedUpdateWithoutCommissionsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4904,6 +5074,8 @@ export type CompanyCreateWithoutCampaignRequestsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -4955,6 +5127,8 @@ export type CompanyUncheckedCreateWithoutCampaignRequestsInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5022,6 +5196,8 @@ export type CompanyUpdateWithoutCampaignRequestsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -5073,6 +5249,8 @@ export type CompanyUncheckedUpdateWithoutCampaignRequestsInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5124,6 +5302,8 @@ export type CompanyCreateWithoutCampaignInboxInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
@@ -5175,6 +5355,8 @@ export type CompanyUncheckedCreateWithoutCampaignInboxInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5242,6 +5424,8 @@ export type CompanyUpdateWithoutCampaignInboxInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
@@ -5293,6 +5477,8 @@ export type CompanyUncheckedUpdateWithoutCampaignInboxInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5344,6 +5530,8 @@ export type CompanyCreateManyCreatedByInput = {
   size?: $Enums.CompanySize
   direction?: string | null
   sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -5378,6 +5566,8 @@ export type CompanyUpdateWithoutCreatedByInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CompanyCategoryUpdateManyWithoutCompanyNestedInput
@@ -5429,6 +5619,8 @@ export type CompanyUncheckedUpdateWithoutCreatedByInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CompanyCategoryUncheckedUpdateManyWithoutCompanyNestedInput
@@ -5480,6 +5672,8 @@ export type CompanyUncheckedUpdateManyWithoutCreatedByInput = {
   size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
   direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -5689,6 +5883,8 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   size?: boolean
   direction?: boolean
   sortOrder?: boolean
+  bankName?: boolean
+  iban?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5743,6 +5939,8 @@ export type CompanySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   size?: boolean
   direction?: boolean
   sortOrder?: boolean
+  bankName?: boolean
+  iban?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5779,6 +5977,8 @@ export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   size?: boolean
   direction?: boolean
   sortOrder?: boolean
+  bankName?: boolean
+  iban?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5815,12 +6015,14 @@ export type CompanySelectScalar = {
   size?: boolean
   direction?: boolean
   sortOrder?: boolean
+  bankName?: boolean
+  iban?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "legalName" | "tradeName" | "registrationNumber" | "taxNumber" | "country" | "city" | "legalAddress" | "description" | "activities" | "customCategory" | "website" | "facebookUrl" | "linkedinUrl" | "instagramUrl" | "contactPerson" | "contactEmail" | "contactPhone" | "showEmailPublicly" | "showPhonePublicly" | "logoUrl" | "coverUrl" | "verificationStatus" | "verifiedAt" | "businessRole" | "size" | "direction" | "sortOrder" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["company"]>
+export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "legalName" | "tradeName" | "registrationNumber" | "taxNumber" | "country" | "city" | "legalAddress" | "description" | "activities" | "customCategory" | "website" | "facebookUrl" | "linkedinUrl" | "instagramUrl" | "contactPerson" | "contactEmail" | "contactPhone" | "showEmailPublicly" | "showPhonePublicly" | "logoUrl" | "coverUrl" | "verificationStatus" | "verifiedAt" | "businessRole" | "size" | "direction" | "sortOrder" | "bankName" | "iban" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   categories?: boolean | Prisma.Company$categoriesArgs<ExtArgs>
@@ -5910,6 +6112,11 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      * Position set by the administrator. Empty = after all positioned companies.
      */
     sortOrder: number | null
+    /**
+     * Bank details printed on invoices this company issues (never on the public profile).
+     */
+    bankName: string | null
+    iban: string | null
     createdById: string
     createdAt: Date
     updatedAt: Date
@@ -6383,6 +6590,8 @@ export interface CompanyFieldRefs {
   readonly size: Prisma.FieldRef<"Company", 'CompanySize'>
   readonly direction: Prisma.FieldRef<"Company", 'String'>
   readonly sortOrder: Prisma.FieldRef<"Company", 'Int'>
+  readonly bankName: Prisma.FieldRef<"Company", 'String'>
+  readonly iban: Prisma.FieldRef<"Company", 'String'>
   readonly createdById: Prisma.FieldRef<"Company", 'String'>
   readonly createdAt: Prisma.FieldRef<"Company", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Company", 'DateTime'>

@@ -161,6 +161,14 @@ export async function sendInvoiceAction(_: FormState, formData: FormData): Promi
     });
     await tx.dealTerms.update({ where: { id: deal.id }, data: { currentVersionId: version.id } });
     const snapshot = await buildInvoiceSnapshot(deal, version, tx);
+    // Bank details typed on the invoice win over the profile ones.
+    const bankName = String(formData.get("bankName") ?? "").trim().slice(0, 100) || null;
+    const iban = String(formData.get("iban") ?? "").trim().slice(0, 60) || null;
+    if (formData.has("iban")) Object.assign(snapshot.seller, { bankName, iban });
+    // First time: remember them in the company profile, so the next invoice is prefilled.
+    if (deal.sellerCompanyId && (bankName || iban) && ctx.can("company.edit")) {
+      await tx.company.updateMany({ where: { id: deal.sellerCompanyId, bankName: null, iban: null }, data: { bankName, iban } });
+    }
     const [{ nextval }] = await tx.$queryRaw<{ nextval: bigint }[]>`SELECT nextval('invoice_number_seq')`;
     const num = `B2B-${yearInGeorgia()}-${String(nextval).padStart(6, "0")}`;
     // The commission rate is fixed at issue time; later admin changes don't rewrite history.

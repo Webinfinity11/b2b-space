@@ -44,6 +44,8 @@ const profileSchema = z.object({
   businessRole: z.enum(["BUYER", "SELLER", "BOTH"]).default("BOTH"),
   size: z.enum(["SMALL", "MEDIUM", "LARGE"]).default("SMALL"),
   direction: zOptionalText(120),
+  bankName: zOptionalText(100),
+  iban: zOptionalText(60),
 });
 
 async function parseCategories(formData: FormData): Promise<string[] | string> {
