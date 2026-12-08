@@ -418,6 +418,7 @@ export const ka = {
     clearFilters: "გასუფთავება",
     found: (n: number) => `ნაპოვნია: ${n}`,
     searchEverywhere: "ყველა შეთავაზებაში ძებნა",
+    filters: "ფილტრები",
     sortNewest: "ძირითადი რიგით",
     sortExpiring: "ვადა იწურება",
     perksTitle: "სპეციალური შეთავაზებები",

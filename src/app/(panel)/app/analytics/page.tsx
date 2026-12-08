@@ -111,7 +111,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/app/an
     <>
       <PageHeader eyebrow={ka.sgba.analyticsEyebrow} title={ka.sgba.nav.analytics} text={ka.sgba.analyticsText} />
       <CompanyFilterBar action="/app/analytics" values={f.values} industries={industryTree} extra={f.active ? <span className="text-xs text-muted">{ka.analyticsFilter.filteredNote}</span> : undefined} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4">
         <KpiCard label={ka.sgba.anDeals} value={deals.length} icon={<Icon name="chat" size={18} />} tone="blue" />
         <KpiCard label={ka.sgba.anConversion} value={`${conversion}%`} hint={ka.sgba.anConversionHint(won)} icon={<Icon name="check" size={18} />} tone="green" />
         <KpiCard label={ka.sgba.anPipeline} value={formatAmount(pipeline, "GEL")} icon={<Icon name="trend" size={18} />} tone="violet" />

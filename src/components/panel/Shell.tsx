@@ -21,6 +21,14 @@ export function Shell({ variant, groups, top, children, homeHref, label }: { var
   const pathname = usePathname();
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close drawer on navigation
   useEffect(() => setOpen(false), [pathname]);
+  // While the drawer is open the page behind it must not scroll.
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   // Only the most specific matching item is active (e.g. /company/team, not also /company).
   const matches = (href: string) => pathname === href || (href !== homeHref && pathname.startsWith(`${href}/`));
@@ -67,7 +75,12 @@ export function Shell({ variant, groups, top, children, homeHref, label }: { var
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label={ka.nav.close} className="absolute inset-0 bg-[rgb(11_18_37/0.45)]" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[270px] max-w-[85vw] shadow-2xl">{menu}</aside>
+          <aside className="absolute inset-y-0 left-0 w-[270px] max-w-[85vw] shadow-2xl">
+            {menu}
+            <button type="button" onClick={() => setOpen(false)} aria-label={ka.nav.close} className="absolute right-3 top-3.5 grid size-10 place-items-center rounded-[10px] bg-white/10 text-lg text-white">
+              ✕
+            </button>
+          </aside>
         </div>
       )}
       <div className="lg:pl-[224px]">

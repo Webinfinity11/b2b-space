@@ -226,3 +226,8 @@ select option { color: var(--color-ink); background: var(--color-surface); }
   :is(a[href], button:not(:disabled), summary, [role="button"]) { -webkit-tap-highlight-color: rgb(47 111 214 / 0.22); touch-action: manipulation; transition: transform 0.08s, opacity 0.08s, filter 0.08s; }
   :is(a[href], button:not(:disabled), summary, [role="button"]):active { opacity: 0.65; filter: brightness(0.94); transform: scale(0.97); }
 }
+
+/* iPhone zooms the whole page when a focused field has text smaller than 16px. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"], [type="radio"]), select, textarea { font-size: 16px !important; }
+}

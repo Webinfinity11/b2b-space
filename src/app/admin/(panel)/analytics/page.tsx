@@ -33,7 +33,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
           </a>
         }
       />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4">
         <KpiCard featured label={t.companies} value={total.companies} hint={`${t.members}: ${total.members}`} icon={<Icon name="building" size={18} />} tone="blue" />
         <KpiCard label={`${t.offers} / ${t.requests}`} value={`${total.offers} / ${total.requests}`} icon={<Icon name="tag" size={18} />} tone="violet" />
         <KpiCard label={t.turnover} value={formatAmount(total.turnover, "GEL")} icon={<Icon name="trend" size={18} />} tone="green" />

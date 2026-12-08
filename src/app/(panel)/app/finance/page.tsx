@@ -97,7 +97,7 @@ export default async function FinancePage() {
       <PageHeader eyebrow={`${ka.brandShort} ${ka.sgba.finEyebrow}`} title={ka.sgba.nav.finance} text={ka.sgba.finMoneyText} />
 
       <SectionTitle eyebrow={ka.sgba.finMoneyEyebrow} title={ka.sgba.finMoneyTitle} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4">
         <KpiCard dark label={ka.sgba.finReceived} value={formatAmount(g.received, "GEL")} hint={ka.sgba.finThisMonth(formatAmount(thisMonth, "GEL"))} icon={<Icon name="check" size={18} />} />
         <KpiCard label={ka.sgba.finReceivable} value={formatAmount(g.receivable, "GEL")} hint={g.overdue ? ka.sgba.finOverdue(formatAmount(g.overdue, "GEL")) : ka.sgba.kpiReceivableHint} icon={<Icon name="invoice" size={18} />} tone={g.overdue ? "yellow" : "blue"} />
         <KpiCard label={ka.sgba.finPaidOut} value={formatAmount(g.paid, "GEL")} hint={ka.sgba.finAsBuyer} icon={<Icon name="arrowUp" size={18} />} tone="violet" />
@@ -113,7 +113,7 @@ export default async function FinancePage() {
         <SectionTitle eyebrow={ka.sgba.finEyebrow} title={ka.sgba.finTitle} />
         <p className="-mt-2 mb-4 text-[13px] text-muted">{ka.sgba.finText}</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3">
         <KpiCard label={ka.sgba.finGenerated} value={formatAmount(generated, "GEL")} hint={ka.sgba.finGeneratedHint} icon={<Icon name="trend" size={18} />} tone="blue" />
         <KpiCard label={ka.sgba.finConfirmed} value={formatAmount(confirmed, "GEL")} hint={ka.sgba.finConfirmedHint} icon={<Icon name="check" size={18} />} tone="yellow" />
         <KpiCard label={ka.sgba.finSettled} value={formatAmount(settled, "GEL")} hint={ka.sgba.finSettledHint} icon={<Icon name="invoice" size={18} />} tone="green" />

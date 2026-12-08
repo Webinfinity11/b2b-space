@@ -131,7 +131,7 @@ export function HeaderSearch({ defaultValue = "", placeholder = ka.search.placeh
       </form>
 
       {open && term.length > 0 && (
-        <div id="header-search-results" className="absolute left-0 top-12 z-50 max-h-[70vh] w-[min(490px,90vw)] overflow-y-auto rounded-[14px] border border-line bg-navy-2 p-2 shadow-2xl">
+        <div id="header-search-results" className="absolute left-0 top-12 z-50 max-h-[70vh] w-[min(490px,90vw)] max-sm:fixed max-sm:inset-x-2 max-sm:top-[62px] max-sm:w-auto overflow-y-auto rounded-[14px] border border-line bg-navy-2 p-2 shadow-2xl">
           {term.length < 2 ? (
             <p className="px-3 py-3 text-sm text-muted">{ka.search.minChars}</p>
           ) : !shown ? (

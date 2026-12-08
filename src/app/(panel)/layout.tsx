@@ -64,7 +64,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
       groups={groups}
       top={
         <Topbar
-          switchTo={user.platformRole === "ADMIN" ? { href: "/admin", label: ka.admin.panelBadge } : undefined}
+          switchTo={user.platformRole === "ADMIN" ? { href: "/admin", label: ka.admin.panelBadge, short: "ადმინი" } : undefined}
           avatarUrl={user.avatarUrl}
           fullName={`${user.firstName} ${user.lastName}`}
           title={active ? companyName(active.company) : `${user.firstName} ${user.lastName}`}

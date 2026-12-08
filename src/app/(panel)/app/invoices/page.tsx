@@ -61,7 +61,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/app/inv
         action={<ButtonLink href="/app/invoices/new"><Icon name="plus" size={16} /> {ka.invoice.newTitle}</ButtonLink>}
       />
       {summary.length > 0 && (
-        <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
           {summary.map((x) => (
             <div key={x.key} className="rounded-card border border-line bg-card px-4 py-3">
               <div className="text-xs text-muted">{x.label}</div>

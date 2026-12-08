@@ -73,7 +73,7 @@ export function OfferFilters({ q, category, categories, scope, scopeValue, sort,
   };
 
   const select = (name: string, label: string, value: string, options: Option[], className = "") => (
-    <span className={`relative block w-full sm:w-auto ${className}`}>
+    <span className={`relative block w-full max-sm:hidden max-sm:group-has-[[data-filters]:checked]:block sm:w-auto ${className}`}>
       <select
         // Remount when the URL changes so the shown value always matches the results.
         key={value}
@@ -94,7 +94,7 @@ export function OfferFilters({ q, category, categories, scope, scopeValue, sort,
   );
 
   return (
-    <form ref={form} action="/offers" role="search" onSubmit={submit} aria-busy={pending} className="mb-4 rounded-[14px] border border-line bg-surface p-3">
+    <form ref={form} action="/offers" role="search" onSubmit={submit} aria-busy={pending} className="group mb-4 rounded-[14px] border border-line bg-surface p-3">
       {type && <input type="hidden" name="type" value={type} />}
       {badge && <input type="hidden" name="badge" value={badge} />}
       <div className="flex flex-wrap items-center gap-2">
@@ -119,9 +119,13 @@ export function OfferFilters({ q, category, categories, scope, scopeValue, sort,
             {cross}
           </button>
         </label>
+        <label className="flex h-11 w-full cursor-pointer items-center justify-center rounded-[10px] border border-line bg-surface px-4 text-sm font-semibold text-ink has-checked:border-accent has-checked:text-accent sm:hidden">
+          <input type="checkbox" className="sr-only" data-filters />
+          {ka.sgba.filters}
+        </label>
         {select("category", ka.sgba.categoryAll, category ?? "", [{ value: "", label: ka.sgba.categoryAll }, ...categories])}
         {scope && select("scope", ka.sectors.filterForMe, scopeValue ?? "", scope)}
-        <button type="submit" className="h-11 w-full rounded-[10px] bg-accent px-10 text-[13px] font-bold text-surface transition-opacity hover:opacity-85 sm:w-auto">{ka.sgba.searchButton}</button>
+        <button type="submit" className="h-11 w-full max-sm:hidden rounded-[10px] bg-accent px-10 text-[13px] font-bold text-surface transition-opacity hover:opacity-85 sm:w-auto">{ka.sgba.searchButton}</button>
       </div>
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">

@@ -59,7 +59,7 @@ export default async function DealsPage({ searchParams }: PageProps<"/app/conver
           </ButtonLink>
         }
       />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4">
         <KpiCard label={ka.sgba.kpiActiveCases} value={active.length} icon={<Icon name="chat" size={18} />} tone="blue" />
         <KpiCard label={ka.sgba.kpiTotalValue} value={formatAmount(total, "GEL")} icon={<Icon name="trend" size={18} />} tone="green" />
         <KpiCard label={ka.sgba.kpiExpectedCommission} value={formatAmount(commission, "GEL")} icon={<Icon name="invoice" size={18} />} tone="violet" />

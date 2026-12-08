@@ -43,24 +43,28 @@ export default async function BusinessesPage({ searchParams }: PageProps<"/compa
     <>
       <PageHeader title={ka.sgba.bizTitle} />
 
-      <form action="/companies" className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))_auto]">
+      <form action="/companies" className="group mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))_auto]">
         <label className="flex h-10 items-center gap-2 rounded-[10px] border border-line bg-surface px-3 text-muted sm:col-span-2 lg:col-span-1">
           <Icon name="search" size={16} />
           <input name="q" type="search" defaultValue={q} placeholder={ka.sgba.bizSearch} className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none" />
         </label>
-        <select name="role" defaultValue={role ?? ""} aria-label={ka.sgba.role} className={`${controlClass} h-10`}>
+        <label className="flex h-11 cursor-pointer items-center justify-center rounded-[10px] border border-line bg-surface px-4 text-sm font-semibold text-ink has-checked:border-accent has-checked:text-accent sm:hidden">
+          <input type="checkbox" className="sr-only" data-filters />
+          {ka.sgba.filters}
+        </label>
+        <select name="role" defaultValue={role ?? ""} aria-label={ka.sgba.role} className={`${controlClass} h-10 max-sm:hidden max-sm:group-has-[[data-filters]:checked]:block`}>
           <option value="">{ka.sgba.role}: {ka.sgba.all}</option>
           {(["BUYER", "SELLER", "BOTH"] as const).map((k) => <option key={k} value={k}>{ka.sgba.roles[k]}</option>)}
         </select>
-        <select name="category" defaultValue={category ?? ""} aria-label={ka.sgba.industry} className={`${controlClass} h-10`}>
+        <select name="category" defaultValue={category ?? ""} aria-label={ka.sgba.industry} className={`${controlClass} h-10 max-sm:hidden max-sm:group-has-[[data-filters]:checked]:block`}>
           <option value="">{ka.sgba.industry}: {ka.sgba.all}</option>
           {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
         </select>
-        <select name="city" defaultValue={city ?? ""} aria-label={ka.sgba.city} className={`${controlClass} h-10`}>
+        <select name="city" defaultValue={city ?? ""} aria-label={ka.sgba.city} className={`${controlClass} h-10 max-sm:hidden max-sm:group-has-[[data-filters]:checked]:block`}>
           <option value="">{ka.sgba.city}: {ka.sgba.all}</option>
           {CITIES.filter((c) => c !== "სხვა").map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
-        <select name="size" defaultValue={size ?? ""} aria-label={ka.sgba.size} className={`${controlClass} h-10`}>
+        <select name="size" defaultValue={size ?? ""} aria-label={ka.sgba.size} className={`${controlClass} h-10 max-sm:hidden max-sm:group-has-[[data-filters]:checked]:block`}>
           <option value="">{ka.sgba.size}: {ka.sgba.all}</option>
           {(["SMALL", "MEDIUM", "LARGE"] as const).map((k) => <option key={k} value={k}>{ka.sgba.sizeFull[k]}</option>)}
         </select>
