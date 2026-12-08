@@ -78,6 +78,15 @@ export async function decideCompanyAction(_: FormState, formData: FormData): Pro
   return { ok: true, message: ka.admin.decisionSaved };
 }
 
+/** Order in which members see verified companies and their offers: ids in their new order. */
+export async function reorderCompaniesAction(ids: string[]) {
+  const admin = await assertAdmin();
+  const list = z.array(z.string().min(1)).max(2000).parse(ids);
+  await db.$transaction(list.map((id, i) => db.company.updateMany({ where: { id }, data: { sortOrder: (i + 1) * 10 } })));
+  await audit({ actorId: admin.id, action: "company.reordered", entityType: "Company", entityId: list[0] ?? "-", metadata: { count: list.length } });
+  revalidatePath("/admin", "layout");
+}
+
 // ─────────────────────────────── Users ───────────────────────────────
 
 export async function setUserStatusAction(formData: FormData) {

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { ka } from "@/i18n/ka";
-import { setUserStatusAction } from "@/actions/admin";
+import Link from "next/link";
+import { reorderCompaniesAction, setUserStatusAction } from "@/actions/admin";
 import { requireAdmin } from "@/lib/authz";
 import { db } from "@/lib/db";
-import { formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
+import { companyName, companyOrder } from "@/lib/public";
+import { SortableList } from "@/components/ui/SortableList";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { controlClass } from "@/components/ui/styles";
@@ -24,6 +27,15 @@ export default async function RegistrationsPage() {
           categories: { select: { category: { select: { name: true } } } },
         },
       },
+    },
+  });
+
+  const approved = await db.company.findMany({
+    where: { verificationStatus: "VERIFIED" },
+    orderBy: companyOrder,
+    select: {
+      id: true, legalName: true, tradeName: true, registrationNumber: true, verifiedAt: true,
+      verificationDecisions: { where: { toStatus: "VERIFIED" }, orderBy: { createdAt: "desc" }, take: 1, select: { reviewer: { select: { firstName: true, lastName: true } } } },
     },
   });
 
@@ -82,6 +94,38 @@ export default async function RegistrationsPage() {
           })}
         </div>
       )}
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold text-ink">{ka.sgba.approvedTitle(approved.length)}</h2>
+        <p className="mb-3 mt-1 text-sm text-muted">{ka.sgba.approvedOrderText}</p>
+        {approved.length === 0 ? (
+          <EmptyState text={ka.common.noData} />
+        ) : (
+          <Card className="overflow-hidden pb-2">
+            <SortableList
+              onReorder={reorderCompaniesAction}
+              items={approved.map((c) => {
+                const by = c.verificationDecisions[0]?.reviewer;
+                return {
+                  id: c.id,
+                  content: (
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 pr-2">
+                      <div className="min-w-0">
+                        <Link href={`/admin/companies/${c.id}`} className="font-medium text-accent-strong hover:underline">{companyName(c)}</Link>
+                        <div className="text-xs text-muted">{ka.companyForm.registrationNumber}: {c.registrationNumber}</div>
+                      </div>
+                      <div className="text-xs text-muted">
+                        {c.verifiedAt ? `${ka.sgba.approvedOn}: ${formatDate(c.verifiedAt)}` : "-"}
+                        {by ? ` · ${by.firstName} ${by.lastName}` : ""}
+                      </div>
+                    </div>
+                  ),
+                };
+              })}
+            />
+          </Card>
+        )}
+      </section>
     </>
   );
 }

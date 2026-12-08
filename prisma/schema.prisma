@@ -181,6 +181,8 @@ model Company {
   size               CompanySize        @default(SMALL)
   /// Who to contact directly (e.g. "კორპორაციული გაყიდვები").
   direction          String?
+  /// Position set by the administrator. Empty = after all positioned companies.
+  sortOrder          Int?
   createdById        String
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt

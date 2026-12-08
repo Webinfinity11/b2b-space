@@ -22,9 +22,6 @@ export const INDUSTRIES = [
   "ბუღალტერია და ფინანსები", "იურიდიული მომსახურება", "HR და რეკრუტინგი", "დასუფთავების სერვისი", "შრომის უსაფრთხოება", "საოფისე მომარაგება",
 ];
 
-/** Old industry names replaced by the list above — hidden from pickers once no company uses them. */
-const RETIRED_INDUSTRIES = ["HoReCa და ღონისძიებები", "რიტეილი და მშენებლობა", "ტრანსპორტი და ლოჯისტიკა", "HR და განათლება"];
-
 const COMMISSION_RULES: { title: string; rate: string; pct: number; isDefault?: boolean; minAmount?: number; capAmount?: number }[] = [
   { title: "საწვავი და დაბალმარჟიანი პროდუქტი", rate: "ფიქსირებული ან 0.5–1%", pct: 0.5 },
   { title: "სტანდარტული B2B სერვისი", rate: "1–3%", pct: 2, isDefault: true },
@@ -78,17 +75,12 @@ async function main() {
     console.warn("ADMIN_EMAIL / ADMIN_PASSWORD not set — admin not seeded.");
   }
 
-  // Taxonomy (idempotent by slug).
-  for (const [i, name] of OFFER_CATEGORIES.entries()) {
-    const slug = `offer-${slugify(name) || i}`;
-    await db.category.upsert({ where: { slug }, update: { name, kind: "OFFER", sortOrder: i * 10 }, create: { name, slug, kind: "OFFER", sortOrder: i * 10 } });
-  }
-  for (const [i, name] of INDUSTRIES.entries()) {
-    const slug = slugify(name) || `industry-${i}`;
-    await db.category.upsert({ where: { slug }, update: { name, kind: "INDUSTRY", sortOrder: i * 10 }, create: { name, slug, kind: "INDUSTRY", sortOrder: i * 10 } });
-  }
-  for (const name of RETIRED_INDUSTRIES) {
-    await db.category.updateMany({ where: { kind: "INDUSTRY", name, companies: { none: {} } }, data: { isActive: false } });
+  // Starting taxonomy, only into an empty database: whatever the administrator renamed, reordered or deleted stays that way.
+  for (const [kind, names] of [["OFFER", OFFER_CATEGORIES], ["INDUSTRY", INDUSTRIES]] as const) {
+    if ((await db.category.count({ where: { kind } })) > 0) continue;
+    await db.category.createMany({
+      data: names.map((name, i) => ({ name, kind, slug: kind === "OFFER" ? `offer-${slugify(name) || i}` : slugify(name) || `industry-${i}`, sortOrder: i * 10 })),
+    });
   }
   if ((await db.commissionRule.count()) === 0) {
     await db.commissionRule.createMany({ data: COMMISSION_RULES.map((r, i) => ({ ...r, sortOrder: i * 10 })) });

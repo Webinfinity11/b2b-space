@@ -3160,6 +3160,7 @@ export const CompanyScalarFieldEnum = {
   businessRole: 'businessRole',
   size: 'size',
   direction: 'direction',
+  sortOrder: 'sortOrder',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

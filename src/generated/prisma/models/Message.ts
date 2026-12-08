@@ -561,14 +561,6 @@ export type EnumMessageKindFieldUpdateOperationsInput = {
   set?: $Enums.MessageKind
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type MessageCreateWithoutSenderInput = {
   id?: string
   kind?: $Enums.MessageKind

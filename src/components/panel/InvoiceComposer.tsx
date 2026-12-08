@@ -118,12 +118,19 @@ function Body({ currencies, defaults, onClose, initial, submitLabel }: { currenc
         >{i18n.composerClose} ✕</button>}
       </div>
       {rows.map((r, i) => (
-        <div key={i} className="grid grid-cols-12 gap-2">
+        <div key={i} className="flex items-start gap-2">
+        <div className="grid min-w-0 flex-1 grid-cols-12 gap-2">
           <input name="itemName" value={r.name} onChange={(e) => set(i, "name", e.target.value)} placeholder={i18n.composerItemPlaceholder} aria-label={i18n.composerItem} className={`${cell} col-span-12 sm:col-span-6`} />
           <input name="itemQuantity" value={r.quantity} onChange={(e) => set(i, "quantity", e.target.value)} inputMode="decimal" placeholder={i18n.composerQty} aria-label={i18n.composerQty} className={`${cell} col-span-4 sm:col-span-2`} />
           <input name="itemUnitPrice" value={r.unitPrice} onChange={(e) => set(i, "unitPrice", e.target.value)} inputMode="decimal" placeholder={i18n.composerPrice} aria-label={i18n.composerPrice} className={`${cell} col-span-8 sm:col-span-4`} />
           <input type="hidden" name="itemUnit" value={r.unit ?? ""} />
           <input type="hidden" name="itemDescription" value={r.description ?? ""} />
+        </div>
+          {rows.length > 1 && (
+            <button type="button" onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))} aria-label={i18n.composerRemoveLine} title={i18n.composerRemoveLine} className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-surface text-muted hover:border-danger hover:text-danger">
+              ✕
+            </button>
+          )}
         </div>
       ))}
       {err.length > 0 && <p className="text-xs text-danger">{err[0][1]}</p>}

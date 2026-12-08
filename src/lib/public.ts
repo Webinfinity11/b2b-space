@@ -80,6 +80,13 @@ export type CompanyFilters = {
 
 export const PAGE_SIZE = 12;
 
+/** Administrator's order; companies without a position follow, oldest approval first, so newcomers never push others down. */
+export const companyOrder = [
+  { sortOrder: { sort: "asc", nulls: "last" } },
+  { verifiedAt: { sort: "asc", nulls: "last" } },
+  { createdAt: "asc" },
+] satisfies Prisma.CompanyOrderByWithRelationInput[];
+
 export async function searchCompanies(f: CompanyFilters) {
   const where: Prisma.CompanyWhereInput = { AND: [listedCompany] };
   const and = where.AND as Prisma.CompanyWhereInput[];
@@ -111,7 +118,7 @@ export async function searchCompanies(f: CompanyFilters) {
     db.company.findMany({
       where,
       select: publicCompanySelect,
-      orderBy: f.sort === "name" ? [{ tradeName: "asc" }, { legalName: "asc" }] : [{ verificationStatus: "asc" }, { createdAt: "desc" }],
+      orderBy: f.sort === "name" ? [{ tradeName: "asc" }, { legalName: "asc" }] : [{ verificationStatus: "asc" }, ...companyOrder],
       skip: (page - 1) * (f.pageSize ?? PAGE_SIZE),
       take: f.pageSize ?? PAGE_SIZE,
     }),
@@ -297,7 +304,7 @@ export async function searchOffers(f: OfferFilters) {
     db.offer.findMany({
       where,
       select: offerInternalSelect,
-      orderBy: f.sort === "validUntil" ? [{ validUntil: { sort: "asc", nulls: "last" } }] : [{ publishedAt: "desc" }],
+      orderBy: f.sort === "validUntil" ? [{ validUntil: { sort: "asc", nulls: "last" } }] : [{ company: { sortOrder: { sort: "asc", nulls: "last" } } }, { company: { verifiedAt: { sort: "asc", nulls: "last" } } }, { publishedAt: "desc" }],
       skip: (page - 1) * (f.pageSize ?? PAGE_SIZE),
       take: f.pageSize ?? PAGE_SIZE,
     }),
@@ -371,7 +378,7 @@ export async function globalSearch(q: string, loggedIn: boolean, limit = 5) {
         ],
       },
       select: publicCompanySelect,
-      orderBy: [{ verificationStatus: "asc" }, { createdAt: "desc" }],
+      orderBy: [{ verificationStatus: "asc" }, ...companyOrder],
       take: limit,
     }),
     db.offer.findMany({
