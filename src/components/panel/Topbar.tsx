@@ -43,7 +43,7 @@ export function Topbar({
             </label>
           </form>
         ) : (
-          <HeaderSearch placeholder={ka.sgba.searchPlaceholder} />
+          <HeaderSearch placeholder="ძიება..." />
         )}
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
