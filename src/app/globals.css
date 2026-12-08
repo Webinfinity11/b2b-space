@@ -220,3 +220,9 @@ select option { color: var(--color-ink); background: var(--color-surface); }
 
 /* Admin panel shares the member look. */
 .admin thead th { font-weight: 700; color: var(--color-secondary); }
+
+/* Touch screens have no hover: every tap has to answer at once, or the button feels dead. */
+@media (hover: none) {
+  :is(a[href], button:not(:disabled), summary, [role="button"]) { -webkit-tap-highlight-color: rgb(47 111 214 / 0.22); touch-action: manipulation; transition: transform 0.08s, opacity 0.08s, filter 0.08s; }
+  :is(a[href], button:not(:disabled), summary, [role="button"]):active { opacity: 0.65; filter: brightness(0.94); transform: scale(0.97); }
+}
