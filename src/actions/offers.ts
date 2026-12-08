@@ -214,6 +214,14 @@ export async function changeOfferStatusAction(formData: FormData) {
   revalidatePath("/offers");
 }
 
+/** Photo order of an offer: the first image is the card background. */
+export async function reorderOfferAttachmentsAction(offerId: string, ids: string[]) {
+  await assertCanManageOffer(offerId);
+  await db.$transaction(ids.slice(0, 20).map((id, i) => db.offerAttachment.updateMany({ where: { id: String(id), offerId }, data: { sortOrder: i } })));
+  revalidatePath("/offers", "layout");
+  revalidatePath(`/company/offers/${offerId}`);
+}
+
 export async function deleteOfferAttachmentAction(formData: FormData) {
   const att = await db.offerAttachment.findUnique({ where: { id: String(formData.get("attachmentId")) } });
   if (!att) return;

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ka } from "@/i18n/ka";
-import { deleteOfferAttachmentAction, setResponseStatusAction } from "@/actions/offers";
+import { deleteOfferAttachmentAction, reorderOfferAttachmentsAction, setResponseStatusAction } from "@/actions/offers";
 import { getActiveMembership, requireUser } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
 import { companyName, getCategoryTree } from "@/lib/public";
 import { manageableOffers } from "@/lib/scope";
 import { Button } from "@/components/ui/Button";
+import { SortableList } from "@/components/ui/SortableList";
 import { Card, CardBody, CardHeader, PageHeader } from "@/components/ui/Card";
 import { OfferForm } from "@/components/panel/OfferForm";
 import { OfferStatusBadge, ResponseStatusBadge } from "@/components/panel/StatusBadges";
@@ -50,17 +51,28 @@ export default async function EditOfferPage({ params }: PageProps<"/company/offe
             <Card className="mb-4">
               <CardHeader title={ka.offer.attachments} />
               <CardBody>
-                <ul className="divide-y divide-line">
-                  {offer.attachments.map((a) => (
-                    <li key={a.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                      <a href={a.url} target="_blank" className="truncate text-accent-strong hover:underline">{a.fileName}</a>
-                      <form action={deleteOfferAttachmentAction}>
-                        <input type="hidden" name="attachmentId" value={a.id} />
-                        <Button type="submit" size="sm" variant="ghost" className="text-danger">{ka.common.delete}</Button>
-                      </form>
-                    </li>
-                  ))}
-                </ul>
+                <p className="mb-2 text-sm text-muted">{ka.offerForm.photoOrderHint}</p>
+                <SortableList
+                  onReorder={reorderOfferAttachmentsAction.bind(null, offer.id)}
+                  items={offer.attachments.map((a) => ({
+                    id: a.id,
+                    content: (
+                      <div className="flex items-center justify-between gap-3 py-2 text-sm">
+                        <a href={a.url} target="_blank" className="flex min-w-0 items-center gap-3 text-accent-strong hover:underline">
+                          {a.isImage && (
+                            // eslint-disable-next-line @next/next/no-img-element -- uploaded photo thumbnail
+                            <img src={a.url} alt="" className="h-12 w-16 shrink-0 rounded-md border border-line object-cover" />
+                          )}
+                          <span className="truncate">{a.fileName}</span>
+                        </a>
+                        <form action={deleteOfferAttachmentAction}>
+                          <input type="hidden" name="attachmentId" value={a.id} />
+                          <Button type="submit" size="sm" variant="ghost" className="text-danger">{ka.common.delete}</Button>
+                        </form>
+                      </div>
+                    ),
+                  }))}
+                />
               </CardBody>
             </Card>
           )}

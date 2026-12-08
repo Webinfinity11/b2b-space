@@ -69,6 +69,7 @@ export async function OfferList({ type, archived = false }: { type: "OFFER" | "R
                 <Td className="tabular-nums">{o._count.responses}</Td>
                 <Td>
                   <div className="flex flex-wrap gap-1.5">
+                    <ButtonLink href={`/company/offers/${o.id}`} size="sm">{ka.common.edit}</ButtonLink>
                     {["PUBLISHED", "ACCEPTING_RESPONSES", "NEGOTIATING"].includes(o.status) && !expired && (
                       <ButtonLink href={`/offers/${o.id}`} size="sm" variant="ghost" target="_blank">{ka.common.view}</ButtonLink>
                     )}

@@ -1032,6 +1032,7 @@ export const ka = {
   },
 
   offerForm: {
+    photoOrderHint: "პირველი ფოტო ბარათის ფონია. რიგი შეცვალეთ ისრებით ან გადათრევით.",
     newOffer: "ახალი შეთავაზება",
     newRequest: "ახალი მოთხოვნა",
     editTitle: "რედაქტირება",
