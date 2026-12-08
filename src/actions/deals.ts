@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { ka } from "@/i18n/ka";
+import { DOCUMENT_TYPES, UploadError, filesFrom, storeFile } from "@/lib/storage";
 import { Prisma } from "@/generated/prisma/client";
 import { audit } from "@/lib/audit";
 import { CURRENCIES } from "@/lib/currencies";
@@ -121,6 +122,18 @@ export async function sendInvoiceAction(_: FormState, formData: FormData): Promi
   const buyer = firstOf("BUYER");
   const versionNumber = (c.dealTerms?.versions[0]?.versionNumber ?? 0) + 1;
 
+  // Optional signed invoice / contract: stored first, so a bad file stops the invoice before it is issued.
+  const [file] = filesFrom(formData, "document");
+  let doc: Awaited<ReturnType<typeof storeFile>> | null = null;
+  if (file) {
+    try {
+      doc = await storeFile(file, { visibility: "private", folder: "invoices", allowed: DOCUMENT_TYPES, maxMb: 10 });
+    } catch (e) {
+      if (e instanceof UploadError) return fail(v.formErrors, formData, { document: e.code === "size" ? v.fileSize(10) : v.fileType });
+      throw e;
+    }
+  }
+
   const { invoiceId, number } = await db.$transaction(async (tx) => {
     if (original) {
       // Re-checked inside the transaction so two parallel corrections can't both win.
@@ -176,6 +189,9 @@ export async function sendInvoiceAction(_: FormState, formData: FormData): Promi
     const inv = await tx.invoice.create({
       data: {
         number: num,
+        documentKey: doc?.key,
+        documentName: doc?.fileName,
+        documentMime: doc?.mimeType,
         commissionPct: dealCommissionPct(conv),
         dealTermsVersionId: version.id,
         sellerCompanyId: deal.sellerCompanyId,

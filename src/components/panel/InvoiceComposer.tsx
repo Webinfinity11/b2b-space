@@ -146,6 +146,12 @@ function Body({ currencies, defaults, onClose, initial, submitLabel }: { currenc
         <input name="iban" defaultValue={defaults.iban} maxLength={60} placeholder={ka.companyForm.iban} aria-label={ka.companyForm.iban} className={cell} />
       </div>
 
+      <label className="block text-xs text-muted">
+        {i18n.composerDocument}
+        <input name="document" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className={`${cell} mt-1 w-full pt-1.5 text-xs`} />
+        {state.errors?.document && <span className="mt-1 block text-danger">{state.errors.document}</span>}
+      </label>
+
       <details className="rounded-lg bg-surface p-2 text-sm" open={Boolean(initial) || Boolean(tax || delivery || discount)}>
         <summary className="cursor-pointer text-xs text-muted">{i18n.composerMore}</summary>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
