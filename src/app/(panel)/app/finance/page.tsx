@@ -109,6 +109,47 @@ export default async function FinancePage() {
         </p>
       )}
 
+      <div className="mt-10">
+        <SectionTitle eyebrow={ka.sgba.finEyebrow} title={ka.sgba.finTitle} />
+        <p className="-mt-2 mb-4 text-[13px] text-muted">{ka.sgba.finText}</p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        <KpiCard label={ka.sgba.finGenerated} value={formatAmount(generated, "GEL")} hint={ka.sgba.finGeneratedHint} icon={<Icon name="trend" size={18} />} tone="blue" />
+        <KpiCard label={ka.sgba.finConfirmed} value={formatAmount(confirmed, "GEL")} hint={ka.sgba.finConfirmedHint} icon={<Icon name="check" size={18} />} tone="yellow" />
+        <KpiCard label={ka.sgba.finSettled} value={formatAmount(settled, "GEL")} hint={ka.sgba.finSettledHint} icon={<Icon name="invoice" size={18} />} tone="green" />
+      </div>
+
+      <section className="mt-6 rounded-[16px] border border-line bg-surface p-6">
+        <SectionTitle title={ka.sgba.finHistory} action={<Link href="/app/invoices" className="text-sm font-medium text-accent-strong hover:underline">{ka.sgba.nav.documents} →</Link>} />
+        {commissions.length === 0 ? (
+          <p className="py-6 text-center text-sm text-muted">{ka.sgba.finHistoryEmpty}</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {commissions.map((c) => (
+              <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+                <div className="min-w-0">
+                  <Link href={`/app/invoices/${c.invoice.id}`} className="font-medium text-accent-strong hover:underline">{ka.invoice.invoiceWord} {c.invoice.number}</Link>
+                  <div className="truncate text-xs text-muted">{c.conversation?.subject} · {formatDate(c.createdAt)}</div>
+                  {c.number && (
+                    <a href={`/api/commissions/${c.id}/pdf`} target="_blank" className="mt-2 flex w-fit items-center gap-2 rounded-[10px] bg-accent px-3.5 py-2 text-xs font-semibold text-white hover:bg-accent-hover">
+                      <Icon name="invoice" size={15} />
+                      {ka.finance.commissionPdf} · {c.number}
+                      <Icon name="chevron" size={14} className="-rotate-90" />
+                    </a>
+                  )}
+                  {c.note && <div className="text-xs text-muted">{c.note}</div>}
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-muted tabular-nums">{formatAmount(Number(c.baseAmount), c.currency)} × {c.pct.toString()}%</span>
+                  <span className="font-semibold tabular-nums">{formatAmount(Number(c.amount), c.currency)}</span>
+                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${STATUS_TONE[c.status]}`}>{ka.sgba.commissionStatus[c.status]}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <section className="mt-6 rounded-[16px] border border-line bg-surface p-6">
         <SectionTitle title={ka.sgba.finPayments} action={<Link href="/app/invoices" className="text-sm font-medium text-accent-strong hover:underline">{ka.sgba.nav.documents} →</Link>} />
         {payments.length === 0 ? (
@@ -132,16 +173,6 @@ export default async function FinancePage() {
           </ul>
         )}
       </section>
-
-      <div className="mt-10">
-        <SectionTitle eyebrow={ka.sgba.finEyebrow} title={ka.sgba.finTitle} />
-        <p className="-mt-2 mb-4 text-[13px] text-muted">{ka.sgba.finText}</p>
-      </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        <KpiCard label={ka.sgba.finGenerated} value={formatAmount(generated, "GEL")} hint={ka.sgba.finGeneratedHint} icon={<Icon name="trend" size={18} />} tone="blue" />
-        <KpiCard label={ka.sgba.finConfirmed} value={formatAmount(confirmed, "GEL")} hint={ka.sgba.finConfirmedHint} icon={<Icon name="check" size={18} />} tone="yellow" />
-        <KpiCard label={ka.sgba.finSettled} value={formatAmount(settled, "GEL")} hint={ka.sgba.finSettledHint} icon={<Icon name="invoice" size={18} />} tone="green" />
-      </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <section className="rounded-[16px] border border-line bg-surface p-6">
@@ -167,35 +198,6 @@ export default async function FinancePage() {
           </ol>
         </section>
       </div>
-
-      <section className="mt-6 rounded-[16px] border border-line bg-surface p-6">
-        <SectionTitle title={ka.sgba.finHistory} action={<Link href="/app/invoices" className="text-sm font-medium text-accent-strong hover:underline">{ka.sgba.nav.documents} →</Link>} />
-        {commissions.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted">{ka.sgba.finHistoryEmpty}</p>
-        ) : (
-          <ul className="divide-y divide-line">
-            {commissions.map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-                <div className="min-w-0">
-                  <Link href={`/app/invoices/${c.invoice.id}`} className="font-medium text-accent-strong hover:underline">{ka.invoice.invoiceWord} {c.invoice.number}</Link>
-                  <div className="truncate text-xs text-muted">{c.conversation?.subject} · {formatDate(c.createdAt)}</div>
-                  {c.number && (
-                    <a href={`/api/commissions/${c.id}/pdf`} target="_blank" className="mt-0.5 inline-block text-xs font-medium text-accent-strong hover:underline">
-                      {ka.finance.commissionPdf} · {c.number}
-                    </a>
-                  )}
-                  {c.note && <div className="text-xs text-muted">{c.note}</div>}
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-xs text-muted tabular-nums">{formatAmount(Number(c.baseAmount), c.currency)} × {c.pct.toString()}%</span>
-                  <span className="font-semibold tabular-nums">{formatAmount(Number(c.amount), c.currency)}</span>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${STATUS_TONE[c.status]}`}>{ka.sgba.commissionStatus[c.status]}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
     </>
   );
 }
