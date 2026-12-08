@@ -43,6 +43,7 @@ export function Shell({ variant, groups, top, children, homeHref, label }: { var
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setOpen(false)}
                 aria-current={item.href === best ? "page" : undefined}
                 className={`flex items-center gap-3 rounded-[8px] px-3 ${g.compact ? "min-h-9 py-1.5 text-[13px]" : "min-h-12 py-2 text-[14px] font-semibold"} ${item.href === best ? "bg-side-active text-white" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
               >
