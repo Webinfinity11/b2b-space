@@ -48,8 +48,8 @@ export function Topbar({
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
         {switchTo && (
-          <Link href={switchTo.href} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[9px] border border-accent px-3 text-[13px] font-bold text-accent hover:bg-accent hover:text-white">
-            <Icon name="arrow" size={15} /> <span className="max-sm:hidden">{switchTo.label}</span>
+          <Link href={switchTo.href} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[9px] border border-accent px-2.5 text-[12px] font-bold text-accent sm:px-3 sm:text-[13px] hover:bg-accent hover:text-white">
+            <Icon name="arrow" size={15} className="max-sm:hidden" /> <span className="max-sm:hidden">{switchTo.label}</span>
             <span className="sm:hidden">{switchTo.short}</span>
           </Link>
         )}

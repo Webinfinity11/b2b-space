@@ -77,7 +77,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       label={ka.admin.panelBadge}
       groups={groups}
       top={
-        <Topbar admin switchTo={{ href: "/app", label: "პლატფორმის ნახვა", short: "საიტი" }} fullName={`${admin.firstName} ${admin.lastName}`} title={`${admin.firstName} ${admin.lastName}`} sub={ka.enums.platformRole.ADMIN} unread={0} />
+        <Topbar admin switchTo={{ href: "/app", label: "პლატფორმის ნახვა", short: "პლატფორმა" }} fullName={`${admin.firstName} ${admin.lastName}`} title={`${admin.firstName} ${admin.lastName}`} sub={ka.enums.platformRole.ADMIN} unread={0} />
       }
     >
       {children}
