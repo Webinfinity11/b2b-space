@@ -30,6 +30,8 @@ export default async function AdminSettingsPage() {
             <Field label={t.platformLegalName} name="platformLegalName" optional><Input name="platformLegalName" defaultValue={s.platformLegalName ?? ""} /></Field>
             <Field label={t.platformRegNumber} name="platformRegNumber" optional><Input name="platformRegNumber" defaultValue={s.platformRegNumber ?? ""} /></Field>
             <Field label={t.platformAddress} name="platformAddress" optional><Input name="platformAddress" defaultValue={s.platformAddress ?? ""} /></Field>
+            <Field label={t.platformBankName} name="platformBankName" optional><Input name="platformBankName" defaultValue={s.platformBankName ?? ""} /></Field>
+            <Field label={t.platformBankCode} name="platformBankCode" optional><Input name="platformBankCode" defaultValue={s.platformBankCode ?? ""} /></Field>
             <Field label={t.platformIban} name="platformIban" optional><Input name="platformIban" defaultValue={s.platformIban ?? ""} /></Field>
             <Field label={t.commissionDueDays} name="commissionDueDays"><Input name="commissionDueDays" type="number" min={1} max={120} defaultValue={String(s.commissionDueDays ?? 10)} /></Field>
           </CardBody>

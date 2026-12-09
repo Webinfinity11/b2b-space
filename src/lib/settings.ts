@@ -10,6 +10,8 @@ export type PublicSettings = {
   platformLegalName: string | null;
   platformRegNumber: string | null;
   platformAddress: string | null;
+  platformBankName: string | null;
+  platformBankCode: string | null;
   platformIban: string | null;
   /** Days the seller has to pay an SGBA commission invoice. */
   commissionDueDays: number | null;
@@ -25,6 +27,8 @@ export const SETTINGS_DEFAULTS: PublicSettings = {
   platformLegalName: null,
   platformRegNumber: null,
   platformAddress: null,
+  platformBankName: null,
+  platformBankCode: null,
   platformIban: null,
   commissionDueDays: 10,
   termsText: null,

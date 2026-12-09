@@ -783,6 +783,8 @@ const settingsSchema = z.object({
   platformLegalName: opt(200),
   platformRegNumber: opt(40),
   platformAddress: opt(300),
+  platformBankName: opt(120),
+  platformBankCode: opt(20),
   platformIban: opt(60),
   commissionDueDays: z.coerce.number({ error: ka.validation.number }).int().min(1).max(120),
   termsText: opt(50000),

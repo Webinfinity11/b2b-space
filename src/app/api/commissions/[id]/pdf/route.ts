@@ -54,7 +54,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/commissions/[id]
     deliveryCost: zero,
     total: c.amount,
     paidAmount: c.status === "SETTLED" ? c.amount : zero,
-    paymentTerms: s.platformIban ? f.commissionIban(s.platformIban) : null,
+    paymentTerms: s.platformIban ? f.commissionIban(s.platformIban, s.platformBankName, s.platformBankCode) : null,
     notes: c.note,
     status: c.status === "SETTLED" ? "PAID" : c.status === "CANCELLED" ? "CANCELLED" : "ISSUED",
     snapshot: { ...deal, seller: platform, buyer: deal.seller, deliveryTerms: null, taxRatePercent: null },
