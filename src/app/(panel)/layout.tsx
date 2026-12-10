@@ -3,6 +3,7 @@ import { ka } from "@/i18n/ka";
 import { getActiveMembership, getMemberships, requireUser } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { hasPermission } from "@/lib/permissions";
+import { isFuelSeller } from "@/lib/fuel";
 import { companyName } from "@/lib/public";
 import { Shell, type NavGroup } from "@/components/panel/Shell";
 import { Topbar } from "@/components/panel/Topbar";
@@ -22,6 +23,8 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
   ]);
 
   const n = ka.sgba.nav;
+  const fuelSeller = Boolean(active && isFuelSeller(active.company.slug));
+  const fuelOrders = fuelSeller ? await db.fuelRequest.count({ where: { sellerCompanyId: active!.companyId, status: "NEW" } }) : 0;
   const canFinance = !active || hasPermission(active, "finance.view") || hasPermission(active, "invoices.view");
   const owner = active?.role === "OWNER";
   const groups: NavGroup[] = [
@@ -32,6 +35,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
         { href: "/companies", label: n.businesses, icon: "building" },
         { href: "/app/conversations", label: n.deals, icon: "handshake" },
         { href: "/app/campaigns", label: n.campaigns, icon: "megaphone" },
+        ...(!fuelSeller ? [{ href: "/fuel", label: ka.fuel.navBuyer, icon: "car" as const }] : hasPermission(active!, "invoices.manage") ? [{ href: "/company/fuel", label: ka.fuel.navSeller, badge: fuelOrders, icon: "car" as const }] : []),
       ],
     },
     {

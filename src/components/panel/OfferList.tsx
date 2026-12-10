@@ -68,10 +68,10 @@ export async function OfferList({ type, archived = false }: { type: "OFFER" | "R
                 </Td>
                 <Td className="tabular-nums">{o._count.responses}</Td>
                 <Td>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-nowrap sm:items-center [&_a]:w-full [&_a]:whitespace-nowrap [&_button]:w-full [&_button]:whitespace-nowrap sm:[&_a]:w-auto sm:[&_button]:w-auto">
                     <ButtonLink href={`/company/offers/${o.id}`} size="sm">{ka.common.edit}</ButtonLink>
                     {["PUBLISHED", "ACCEPTING_RESPONSES", "NEGOTIATING"].includes(o.status) && !expired && (
-                      <ButtonLink href={`/offers/${o.id}`} size="sm" variant="ghost" target="_blank">{ka.common.view}</ButtonLink>
+                      <ButtonLink href={`/offers/${o.id}`} size="sm" variant="secondary" target="_blank">{ka.common.view}</ButtonLink>
                     )}
                     {(o.status === "DRAFT" || o.status === "CLOSED") && !expired && !o.hiddenAt && <StatusButton id={o.id} op="publish" label={ka.offerForm.publish} />}
                     {expired && <ButtonLink href={`/company/offers/${o.id}`} size="sm" variant="secondary">{ka.offerForm.extendValidity}</ButtonLink>}
@@ -87,7 +87,7 @@ export async function OfferList({ type, archived = false }: { type: "OFFER" | "R
                         )}
                       </>
                     ) : (
-                      <StatusButton id={o.id} op="archive" label={ka.offerForm.archive} />
+                      <StatusButton id={o.id} op="archive" label={ka.offerForm.archive} quiet />
                     )}
                   </div>
                 </Td>
@@ -100,12 +100,12 @@ export async function OfferList({ type, archived = false }: { type: "OFFER" | "R
   );
 }
 
-function StatusButton({ id, op, label }: { id: string; op: string; label: string }) {
+function StatusButton({ id, op, label, quiet = false }: { id: string; op: string; label: string; quiet?: boolean }) {
   return (
     <form action={changeOfferStatusAction}>
       <input type="hidden" name="offerId" value={id} />
       <input type="hidden" name="op" value={op} />
-      <Button type="submit" size="sm" variant="secondary">{label}</Button>
+      <Button type="submit" size="sm" variant={quiet ? "ghost" : "secondary"} className={quiet ? "border border-line text-muted" : ""}>{label}</Button>
     </form>
   );
 }

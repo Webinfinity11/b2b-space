@@ -19,6 +19,7 @@ import { ActionForm, Field, Select, SubmitButton, Textarea } from "@/components/
 import { CompanyLogo } from "@/components/site/CompanyLogo";
 import { OfferCard } from "@/components/site/OfferCard";
 import { Icon } from "@/components/ui/Icon";
+import { isFuelSeller } from "@/lib/fuel";
 
 export async function generateMetadata({ params }: PageProps<"/offers/[id]">): Promise<Metadata> {
   const data = await getPublicOffer((await params).id, false);
@@ -165,6 +166,9 @@ export default async function OfferPage({ params }: PageProps<"/offers/[id]">) {
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          {user && respondState !== "own" && pub.kind === "company" && isFuelSeller(pub.slug) && (
+            <ButtonLink href="/fuel" className="w-full">{ka.fuel.orderCta}</ButtonLink>
+          )}
           <Card>
             <div id="respond" className="scroll-mt-24" />
             <CardHeader title={ka.offer.respondTitle} />

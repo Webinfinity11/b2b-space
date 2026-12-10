@@ -208,6 +208,9 @@ model Company {
   commissions           Commission[]
   campaignRequests      CampaignRequest[]
   campaignInbox         CampaignRecipient[]
+  fuelRequestsSent      FuelRequest[]             @relation("FuelBuyer")
+  fuelProducts          FuelProduct[]
+  fuelClientDiscounts   FuelClientDiscount[]      @relation("FuelClient")
 
   @@unique([country, registrationNumber])
   @@index([verificationStatus])
@@ -1013,4 +1016,58 @@ model PasswordReset {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+/// A buyer's fuel order to a fuel seller (see src/lib/fuel.ts). The seller enters the price per litre,
+/// and the invoice is issued with the fixed per-litre discount.
+model FuelRequest {
+  id              String    @id @default(cuid())
+  sellerCompanyId String
+  buyerCompanyId  String
+  buyerUserId     String
+  fuel            String
+  liters          Decimal   @db.Decimal(18, 3)
+  /// NEW | INVOICED | REJECTED
+  status          String    @default("NEW")
+  unitPrice       Decimal?  @db.Decimal(18, 2)
+  /// Discount per litre promised at order time (the seller may change it when invoicing).
+  discount        Decimal?  @db.Decimal(18, 2)
+  comment         String?
+  invoiceId       String?
+  createdAt       DateTime  @default(now())
+
+  buyerCompany Company @relation("FuelBuyer", fields: [buyerCompanyId], references: [id], onDelete: Cascade)
+
+  @@index([sellerCompanyId, status])
+  @@index([buyerCompanyId])
+}
+
+/// A fuel the seller offers; managed by the seller itself.
+model FuelProduct {
+  id        String   @id @default(cuid())
+  companyId String
+  name      String
+  octane    String?
+  note      String?
+  /// Standard price per litre. Empty = "price on request".
+  price     Decimal? @db.Decimal(18, 2)
+  discount  Decimal  @default(0.25) @db.Decimal(18, 2)
+  isVisible Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, sortOrder])
+}
+
+/// Individual discount per litre for one buyer; replaces the fuel's own discount.
+model FuelClientDiscount {
+  sellerCompanyId String
+  buyerCompanyId  String
+  discount        Decimal @db.Decimal(18, 2)
+
+  buyerCompany Company @relation("FuelClient", fields: [buyerCompanyId], references: [id], onDelete: Cascade)
+
+  @@id([sellerCompanyId, buyerCompanyId])
 }

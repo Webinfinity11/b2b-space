@@ -17,6 +17,7 @@ import { CompanyLogo } from "@/components/site/CompanyLogo";
 import { OfferCard } from "@/components/site/OfferCard";
 import { MediaView } from "@/components/site/MediaView";
 import { stockCover } from "@/lib/cover";
+import { isFuelSeller } from "@/lib/fuel";
 
 export async function generateMetadata({ params }: PageProps<"/companies/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -62,6 +63,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
               </p>
             )}
           </div>
+          {m && m.companyId !== company.id && isFuelSeller(company.slug) && <ButtonLink href="/fuel">{ka.fuel.orderCta}</ButtonLink>}
           {m && m.companyId !== company.id ? (
             <form action={startCompanyChatAction}>
               <input type="hidden" name="companyId" value={company.id} />

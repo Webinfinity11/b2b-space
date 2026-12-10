@@ -466,6 +466,9 @@ export type CompanyWhereInput = {
   commissions?: Prisma.CommissionListRelationFilter
   campaignRequests?: Prisma.CampaignRequestListRelationFilter
   campaignInbox?: Prisma.CampaignRecipientListRelationFilter
+  fuelRequestsSent?: Prisma.FuelRequestListRelationFilter
+  fuelProducts?: Prisma.FuelProductListRelationFilter
+  fuelClientDiscounts?: Prisma.FuelClientDiscountListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -521,6 +524,9 @@ export type CompanyOrderByWithRelationInput = {
   commissions?: Prisma.CommissionOrderByRelationAggregateInput
   campaignRequests?: Prisma.CampaignRequestOrderByRelationAggregateInput
   campaignInbox?: Prisma.CampaignRecipientOrderByRelationAggregateInput
+  fuelRequestsSent?: Prisma.FuelRequestOrderByRelationAggregateInput
+  fuelProducts?: Prisma.FuelProductOrderByRelationAggregateInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -580,6 +586,9 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   commissions?: Prisma.CommissionListRelationFilter
   campaignRequests?: Prisma.CampaignRequestListRelationFilter
   campaignInbox?: Prisma.CampaignRecipientListRelationFilter
+  fuelRequestsSent?: Prisma.FuelRequestListRelationFilter
+  fuelProducts?: Prisma.FuelProductListRelationFilter
+  fuelClientDiscounts?: Prisma.FuelClientDiscountListRelationFilter
 }, "id" | "slug" | "country_registrationNumber">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -716,6 +725,9 @@ export type CompanyCreateInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -770,6 +782,9 @@ export type CompanyUncheckedCreateInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -824,6 +839,9 @@ export type CompanyUpdateInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -878,6 +896,9 @@ export type CompanyUncheckedUpdateInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -1452,6 +1473,48 @@ export type CompanyUpdateOneRequiredWithoutCampaignInboxNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutCampaignInboxInput, Prisma.CompanyUpdateWithoutCampaignInboxInput>, Prisma.CompanyUncheckedUpdateWithoutCampaignInboxInput>
 }
 
+export type CompanyCreateNestedOneWithoutFuelRequestsSentInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutFuelRequestsSentInput, Prisma.CompanyUncheckedCreateWithoutFuelRequestsSentInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutFuelRequestsSentInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutFuelRequestsSentNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutFuelRequestsSentInput, Prisma.CompanyUncheckedCreateWithoutFuelRequestsSentInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutFuelRequestsSentInput
+  upsert?: Prisma.CompanyUpsertWithoutFuelRequestsSentInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutFuelRequestsSentInput, Prisma.CompanyUpdateWithoutFuelRequestsSentInput>, Prisma.CompanyUncheckedUpdateWithoutFuelRequestsSentInput>
+}
+
+export type CompanyCreateNestedOneWithoutFuelProductsInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutFuelProductsInput, Prisma.CompanyUncheckedCreateWithoutFuelProductsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutFuelProductsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutFuelProductsNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutFuelProductsInput, Prisma.CompanyUncheckedCreateWithoutFuelProductsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutFuelProductsInput
+  upsert?: Prisma.CompanyUpsertWithoutFuelProductsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutFuelProductsInput, Prisma.CompanyUpdateWithoutFuelProductsInput>, Prisma.CompanyUncheckedUpdateWithoutFuelProductsInput>
+}
+
+export type CompanyCreateNestedOneWithoutFuelClientDiscountsInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutFuelClientDiscountsInput, Prisma.CompanyUncheckedCreateWithoutFuelClientDiscountsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutFuelClientDiscountsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutFuelClientDiscountsNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutFuelClientDiscountsInput, Prisma.CompanyUncheckedCreateWithoutFuelClientDiscountsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutFuelClientDiscountsInput
+  upsert?: Prisma.CompanyUpsertWithoutFuelClientDiscountsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutFuelClientDiscountsInput, Prisma.CompanyUpdateWithoutFuelClientDiscountsInput>, Prisma.CompanyUncheckedUpdateWithoutFuelClientDiscountsInput>
+}
+
 export type CompanyCreateWithoutCreatedByInput = {
   id?: string
   slug: string
@@ -1503,6 +1566,9 @@ export type CompanyCreateWithoutCreatedByInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutCreatedByInput = {
@@ -1556,6 +1622,9 @@ export type CompanyUncheckedCreateWithoutCreatedByInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutCreatedByInput = {
@@ -1675,6 +1744,9 @@ export type CompanyCreateWithoutCategoriesInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutCategoriesInput = {
@@ -1728,6 +1800,9 @@ export type CompanyUncheckedCreateWithoutCategoriesInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutCategoriesInput = {
@@ -1797,6 +1872,9 @@ export type CompanyUpdateWithoutCategoriesInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutCategoriesInput = {
@@ -1850,6 +1928,9 @@ export type CompanyUncheckedUpdateWithoutCategoriesInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutMembersInput = {
@@ -1903,6 +1984,9 @@ export type CompanyCreateWithoutMembersInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutMembersInput = {
@@ -1956,6 +2040,9 @@ export type CompanyUncheckedCreateWithoutMembersInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutMembersInput = {
@@ -2025,6 +2112,9 @@ export type CompanyUpdateWithoutMembersInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutMembersInput = {
@@ -2078,6 +2168,9 @@ export type CompanyUncheckedUpdateWithoutMembersInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutInvitationsInput = {
@@ -2131,6 +2224,9 @@ export type CompanyCreateWithoutInvitationsInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutInvitationsInput = {
@@ -2184,6 +2280,9 @@ export type CompanyUncheckedCreateWithoutInvitationsInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutInvitationsInput = {
@@ -2253,6 +2352,9 @@ export type CompanyUpdateWithoutInvitationsInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutInvitationsInput = {
@@ -2306,6 +2408,9 @@ export type CompanyUncheckedUpdateWithoutInvitationsInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutMediaInput = {
@@ -2359,6 +2464,9 @@ export type CompanyCreateWithoutMediaInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutMediaInput = {
@@ -2412,6 +2520,9 @@ export type CompanyUncheckedCreateWithoutMediaInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutMediaInput = {
@@ -2481,6 +2592,9 @@ export type CompanyUpdateWithoutMediaInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutMediaInput = {
@@ -2534,6 +2648,9 @@ export type CompanyUncheckedUpdateWithoutMediaInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutVerificationDocumentsInput = {
@@ -2587,6 +2704,9 @@ export type CompanyCreateWithoutVerificationDocumentsInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutVerificationDocumentsInput = {
@@ -2640,6 +2760,9 @@ export type CompanyUncheckedCreateWithoutVerificationDocumentsInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutVerificationDocumentsInput = {
@@ -2709,6 +2832,9 @@ export type CompanyUpdateWithoutVerificationDocumentsInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutVerificationDocumentsInput = {
@@ -2762,6 +2888,9 @@ export type CompanyUncheckedUpdateWithoutVerificationDocumentsInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutVerificationDecisionsInput = {
@@ -2815,6 +2944,9 @@ export type CompanyCreateWithoutVerificationDecisionsInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutVerificationDecisionsInput = {
@@ -2868,6 +3000,9 @@ export type CompanyUncheckedCreateWithoutVerificationDecisionsInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutVerificationDecisionsInput = {
@@ -2937,6 +3072,9 @@ export type CompanyUpdateWithoutVerificationDecisionsInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutVerificationDecisionsInput = {
@@ -2990,6 +3128,9 @@ export type CompanyUncheckedUpdateWithoutVerificationDecisionsInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutOffersInput = {
@@ -3043,6 +3184,9 @@ export type CompanyCreateWithoutOffersInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutOffersInput = {
@@ -3096,6 +3240,9 @@ export type CompanyUncheckedCreateWithoutOffersInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutOffersInput = {
@@ -3165,6 +3312,9 @@ export type CompanyUpdateWithoutOffersInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutOffersInput = {
@@ -3218,6 +3368,9 @@ export type CompanyUncheckedUpdateWithoutOffersInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutResponsesInput = {
@@ -3271,6 +3424,9 @@ export type CompanyCreateWithoutResponsesInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutResponsesInput = {
@@ -3324,6 +3480,9 @@ export type CompanyUncheckedCreateWithoutResponsesInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutResponsesInput = {
@@ -3393,6 +3552,9 @@ export type CompanyUpdateWithoutResponsesInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutResponsesInput = {
@@ -3446,6 +3608,9 @@ export type CompanyUncheckedUpdateWithoutResponsesInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutParticipationsInput = {
@@ -3499,6 +3664,9 @@ export type CompanyCreateWithoutParticipationsInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutParticipationsInput = {
@@ -3552,6 +3720,9 @@ export type CompanyUncheckedCreateWithoutParticipationsInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutParticipationsInput = {
@@ -3621,6 +3792,9 @@ export type CompanyUpdateWithoutParticipationsInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutParticipationsInput = {
@@ -3674,6 +3848,9 @@ export type CompanyUncheckedUpdateWithoutParticipationsInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutDealsAsSellerInput = {
@@ -3727,6 +3904,9 @@ export type CompanyCreateWithoutDealsAsSellerInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutDealsAsSellerInput = {
@@ -3780,6 +3960,9 @@ export type CompanyUncheckedCreateWithoutDealsAsSellerInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutDealsAsSellerInput = {
@@ -3838,6 +4021,9 @@ export type CompanyCreateWithoutDealsAsBuyerInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutDealsAsBuyerInput = {
@@ -3891,6 +4077,9 @@ export type CompanyUncheckedCreateWithoutDealsAsBuyerInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutDealsAsBuyerInput = {
@@ -3960,6 +4149,9 @@ export type CompanyUpdateWithoutDealsAsSellerInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutDealsAsSellerInput = {
@@ -4013,6 +4205,9 @@ export type CompanyUncheckedUpdateWithoutDealsAsSellerInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUpsertWithoutDealsAsBuyerInput = {
@@ -4077,6 +4272,9 @@ export type CompanyUpdateWithoutDealsAsBuyerInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutDealsAsBuyerInput = {
@@ -4130,6 +4328,9 @@ export type CompanyUncheckedUpdateWithoutDealsAsBuyerInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutApprovalsInput = {
@@ -4183,6 +4384,9 @@ export type CompanyCreateWithoutApprovalsInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutApprovalsInput = {
@@ -4236,6 +4440,9 @@ export type CompanyUncheckedCreateWithoutApprovalsInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutApprovalsInput = {
@@ -4305,6 +4512,9 @@ export type CompanyUpdateWithoutApprovalsInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutApprovalsInput = {
@@ -4358,6 +4568,9 @@ export type CompanyUncheckedUpdateWithoutApprovalsInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutInvoicesAsSellerInput = {
@@ -4411,6 +4624,9 @@ export type CompanyCreateWithoutInvoicesAsSellerInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutInvoicesAsSellerInput = {
@@ -4464,6 +4680,9 @@ export type CompanyUncheckedCreateWithoutInvoicesAsSellerInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutInvoicesAsSellerInput = {
@@ -4522,6 +4741,9 @@ export type CompanyCreateWithoutInvoicesAsBuyerInput = {
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutInvoicesAsBuyerInput = {
@@ -4575,6 +4797,9 @@ export type CompanyUncheckedCreateWithoutInvoicesAsBuyerInput = {
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutInvoicesAsBuyerInput = {
@@ -4644,6 +4869,9 @@ export type CompanyUpdateWithoutInvoicesAsSellerInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutInvoicesAsSellerInput = {
@@ -4697,6 +4925,9 @@ export type CompanyUncheckedUpdateWithoutInvoicesAsSellerInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUpsertWithoutInvoicesAsBuyerInput = {
@@ -4761,6 +4992,9 @@ export type CompanyUpdateWithoutInvoicesAsBuyerInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutInvoicesAsBuyerInput = {
@@ -4814,6 +5048,9 @@ export type CompanyUncheckedUpdateWithoutInvoicesAsBuyerInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutCommissionsInput = {
@@ -4867,6 +5104,9 @@ export type CompanyCreateWithoutCommissionsInput = {
   invoicesAsBuyer?: Prisma.InvoiceCreateNestedManyWithoutBuyerCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutCommissionsInput = {
@@ -4920,6 +5160,9 @@ export type CompanyUncheckedCreateWithoutCommissionsInput = {
   invoicesAsBuyer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBuyerCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutCommissionsInput = {
@@ -4989,6 +5232,9 @@ export type CompanyUpdateWithoutCommissionsInput = {
   invoicesAsBuyer?: Prisma.InvoiceUpdateManyWithoutBuyerCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutCommissionsInput = {
@@ -5042,6 +5288,9 @@ export type CompanyUncheckedUpdateWithoutCommissionsInput = {
   invoicesAsBuyer?: Prisma.InvoiceUncheckedUpdateManyWithoutBuyerCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutCampaignRequestsInput = {
@@ -5095,6 +5344,9 @@ export type CompanyCreateWithoutCampaignRequestsInput = {
   invoicesAsBuyer?: Prisma.InvoiceCreateNestedManyWithoutBuyerCompanyInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutCampaignRequestsInput = {
@@ -5148,6 +5400,9 @@ export type CompanyUncheckedCreateWithoutCampaignRequestsInput = {
   invoicesAsBuyer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBuyerCompanyInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutCampaignRequestsInput = {
@@ -5217,6 +5472,9 @@ export type CompanyUpdateWithoutCampaignRequestsInput = {
   invoicesAsBuyer?: Prisma.InvoiceUpdateManyWithoutBuyerCompanyNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutCampaignRequestsInput = {
@@ -5270,6 +5528,9 @@ export type CompanyUncheckedUpdateWithoutCampaignRequestsInput = {
   invoicesAsBuyer?: Prisma.InvoiceUncheckedUpdateManyWithoutBuyerCompanyNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyCreateWithoutCampaignInboxInput = {
@@ -5323,6 +5584,9 @@ export type CompanyCreateWithoutCampaignInboxInput = {
   invoicesAsBuyer?: Prisma.InvoiceCreateNestedManyWithoutBuyerCompanyInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutCampaignInboxInput = {
@@ -5376,6 +5640,9 @@ export type CompanyUncheckedCreateWithoutCampaignInboxInput = {
   invoicesAsBuyer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBuyerCompanyInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
   campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutCampaignInboxInput = {
@@ -5445,6 +5712,9 @@ export type CompanyUpdateWithoutCampaignInboxInput = {
   invoicesAsBuyer?: Prisma.InvoiceUpdateManyWithoutBuyerCompanyNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutCampaignInboxInput = {
@@ -5498,6 +5768,729 @@ export type CompanyUncheckedUpdateWithoutCampaignInboxInput = {
   invoicesAsBuyer?: Prisma.InvoiceUncheckedUpdateManyWithoutBuyerCompanyNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+}
+
+export type CompanyCreateWithoutFuelRequestsSentInput = {
+  id?: string
+  slug: string
+  legalName: string
+  tradeName?: string | null
+  registrationNumber: string
+  taxNumber?: string | null
+  country?: string
+  city?: string | null
+  legalAddress: string
+  description?: string | null
+  activities?: string | null
+  customCategory?: string | null
+  website?: string | null
+  facebookUrl?: string | null
+  linkedinUrl?: string | null
+  instagramUrl?: string | null
+  contactPerson: string
+  contactEmail: string
+  contactPhone?: string | null
+  showEmailPublicly?: boolean
+  showPhonePublicly?: boolean
+  logoUrl?: string | null
+  coverUrl?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  verifiedAt?: Date | string | null
+  businessRole?: $Enums.BusinessRole
+  size?: $Enums.CompanySize
+  direction?: string | null
+  sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
+  categories?: Prisma.CompanyCategoryCreateNestedManyWithoutCompanyInput
+  members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
+  invitations?: Prisma.CompanyInvitationCreateNestedManyWithoutCompanyInput
+  media?: Prisma.CompanyMediaCreateNestedManyWithoutCompanyInput
+  verificationDocuments?: Prisma.VerificationDocumentCreateNestedManyWithoutCompanyInput
+  verificationDecisions?: Prisma.VerificationDecisionCreateNestedManyWithoutCompanyInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
+  responses?: Prisma.OfferResponseCreateNestedManyWithoutResponderCompanyInput
+  participations?: Prisma.ConversationParticipantCreateNestedManyWithoutCompanyInput
+  dealsAsSeller?: Prisma.DealTermsCreateNestedManyWithoutSellerCompanyInput
+  dealsAsBuyer?: Prisma.DealTermsCreateNestedManyWithoutBuyerCompanyInput
+  approvals?: Prisma.DealApprovalCreateNestedManyWithoutCompanyInput
+  invoicesAsSeller?: Prisma.InvoiceCreateNestedManyWithoutSellerCompanyInput
+  invoicesAsBuyer?: Prisma.InvoiceCreateNestedManyWithoutBuyerCompanyInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
+  campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
+  campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutFuelRequestsSentInput = {
+  id?: string
+  slug: string
+  legalName: string
+  tradeName?: string | null
+  registrationNumber: string
+  taxNumber?: string | null
+  country?: string
+  city?: string | null
+  legalAddress: string
+  description?: string | null
+  activities?: string | null
+  customCategory?: string | null
+  website?: string | null
+  facebookUrl?: string | null
+  linkedinUrl?: string | null
+  instagramUrl?: string | null
+  contactPerson: string
+  contactEmail: string
+  contactPhone?: string | null
+  showEmailPublicly?: boolean
+  showPhonePublicly?: boolean
+  logoUrl?: string | null
+  coverUrl?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  verifiedAt?: Date | string | null
+  businessRole?: $Enums.BusinessRole
+  size?: $Enums.CompanySize
+  direction?: string | null
+  sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.CompanyCategoryUncheckedCreateNestedManyWithoutCompanyInput
+  members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
+  invitations?: Prisma.CompanyInvitationUncheckedCreateNestedManyWithoutCompanyInput
+  media?: Prisma.CompanyMediaUncheckedCreateNestedManyWithoutCompanyInput
+  verificationDocuments?: Prisma.VerificationDocumentUncheckedCreateNestedManyWithoutCompanyInput
+  verificationDecisions?: Prisma.VerificationDecisionUncheckedCreateNestedManyWithoutCompanyInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
+  responses?: Prisma.OfferResponseUncheckedCreateNestedManyWithoutResponderCompanyInput
+  participations?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutCompanyInput
+  dealsAsSeller?: Prisma.DealTermsUncheckedCreateNestedManyWithoutSellerCompanyInput
+  dealsAsBuyer?: Prisma.DealTermsUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  approvals?: Prisma.DealApprovalUncheckedCreateNestedManyWithoutCompanyInput
+  invoicesAsSeller?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSellerCompanyInput
+  invoicesAsBuyer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
+  campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
+  campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutFuelRequestsSentInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutFuelRequestsSentInput, Prisma.CompanyUncheckedCreateWithoutFuelRequestsSentInput>
+}
+
+export type CompanyUpsertWithoutFuelRequestsSentInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutFuelRequestsSentInput, Prisma.CompanyUncheckedUpdateWithoutFuelRequestsSentInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutFuelRequestsSentInput, Prisma.CompanyUncheckedCreateWithoutFuelRequestsSentInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutFuelRequestsSentInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutFuelRequestsSentInput, Prisma.CompanyUncheckedUpdateWithoutFuelRequestsSentInput>
+}
+
+export type CompanyUpdateWithoutFuelRequestsSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPerson?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showEmailPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showPhonePublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  businessRole?: Prisma.EnumBusinessRoleFieldUpdateOperationsInput | $Enums.BusinessRole
+  size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
+  direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
+  categories?: Prisma.CompanyCategoryUpdateManyWithoutCompanyNestedInput
+  members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
+  invitations?: Prisma.CompanyInvitationUpdateManyWithoutCompanyNestedInput
+  media?: Prisma.CompanyMediaUpdateManyWithoutCompanyNestedInput
+  verificationDocuments?: Prisma.VerificationDocumentUpdateManyWithoutCompanyNestedInput
+  verificationDecisions?: Prisma.VerificationDecisionUpdateManyWithoutCompanyNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
+  responses?: Prisma.OfferResponseUpdateManyWithoutResponderCompanyNestedInput
+  participations?: Prisma.ConversationParticipantUpdateManyWithoutCompanyNestedInput
+  dealsAsSeller?: Prisma.DealTermsUpdateManyWithoutSellerCompanyNestedInput
+  dealsAsBuyer?: Prisma.DealTermsUpdateManyWithoutBuyerCompanyNestedInput
+  approvals?: Prisma.DealApprovalUpdateManyWithoutCompanyNestedInput
+  invoicesAsSeller?: Prisma.InvoiceUpdateManyWithoutSellerCompanyNestedInput
+  invoicesAsBuyer?: Prisma.InvoiceUpdateManyWithoutBuyerCompanyNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
+  campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
+  campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutFuelRequestsSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPerson?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showEmailPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showPhonePublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  businessRole?: Prisma.EnumBusinessRoleFieldUpdateOperationsInput | $Enums.BusinessRole
+  size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
+  direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.CompanyCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+  members?: Prisma.CompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  invitations?: Prisma.CompanyInvitationUncheckedUpdateManyWithoutCompanyNestedInput
+  media?: Prisma.CompanyMediaUncheckedUpdateManyWithoutCompanyNestedInput
+  verificationDocuments?: Prisma.VerificationDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+  verificationDecisions?: Prisma.VerificationDecisionUncheckedUpdateManyWithoutCompanyNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
+  responses?: Prisma.OfferResponseUncheckedUpdateManyWithoutResponderCompanyNestedInput
+  participations?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutCompanyNestedInput
+  dealsAsSeller?: Prisma.DealTermsUncheckedUpdateManyWithoutSellerCompanyNestedInput
+  dealsAsBuyer?: Prisma.DealTermsUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  approvals?: Prisma.DealApprovalUncheckedUpdateManyWithoutCompanyNestedInput
+  invoicesAsSeller?: Prisma.InvoiceUncheckedUpdateManyWithoutSellerCompanyNestedInput
+  invoicesAsBuyer?: Prisma.InvoiceUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
+  campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
+  campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+}
+
+export type CompanyCreateWithoutFuelProductsInput = {
+  id?: string
+  slug: string
+  legalName: string
+  tradeName?: string | null
+  registrationNumber: string
+  taxNumber?: string | null
+  country?: string
+  city?: string | null
+  legalAddress: string
+  description?: string | null
+  activities?: string | null
+  customCategory?: string | null
+  website?: string | null
+  facebookUrl?: string | null
+  linkedinUrl?: string | null
+  instagramUrl?: string | null
+  contactPerson: string
+  contactEmail: string
+  contactPhone?: string | null
+  showEmailPublicly?: boolean
+  showPhonePublicly?: boolean
+  logoUrl?: string | null
+  coverUrl?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  verifiedAt?: Date | string | null
+  businessRole?: $Enums.BusinessRole
+  size?: $Enums.CompanySize
+  direction?: string | null
+  sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
+  categories?: Prisma.CompanyCategoryCreateNestedManyWithoutCompanyInput
+  members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
+  invitations?: Prisma.CompanyInvitationCreateNestedManyWithoutCompanyInput
+  media?: Prisma.CompanyMediaCreateNestedManyWithoutCompanyInput
+  verificationDocuments?: Prisma.VerificationDocumentCreateNestedManyWithoutCompanyInput
+  verificationDecisions?: Prisma.VerificationDecisionCreateNestedManyWithoutCompanyInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
+  responses?: Prisma.OfferResponseCreateNestedManyWithoutResponderCompanyInput
+  participations?: Prisma.ConversationParticipantCreateNestedManyWithoutCompanyInput
+  dealsAsSeller?: Prisma.DealTermsCreateNestedManyWithoutSellerCompanyInput
+  dealsAsBuyer?: Prisma.DealTermsCreateNestedManyWithoutBuyerCompanyInput
+  approvals?: Prisma.DealApprovalCreateNestedManyWithoutCompanyInput
+  invoicesAsSeller?: Prisma.InvoiceCreateNestedManyWithoutSellerCompanyInput
+  invoicesAsBuyer?: Prisma.InvoiceCreateNestedManyWithoutBuyerCompanyInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
+  campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
+  campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountCreateNestedManyWithoutBuyerCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutFuelProductsInput = {
+  id?: string
+  slug: string
+  legalName: string
+  tradeName?: string | null
+  registrationNumber: string
+  taxNumber?: string | null
+  country?: string
+  city?: string | null
+  legalAddress: string
+  description?: string | null
+  activities?: string | null
+  customCategory?: string | null
+  website?: string | null
+  facebookUrl?: string | null
+  linkedinUrl?: string | null
+  instagramUrl?: string | null
+  contactPerson: string
+  contactEmail: string
+  contactPhone?: string | null
+  showEmailPublicly?: boolean
+  showPhonePublicly?: boolean
+  logoUrl?: string | null
+  coverUrl?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  verifiedAt?: Date | string | null
+  businessRole?: $Enums.BusinessRole
+  size?: $Enums.CompanySize
+  direction?: string | null
+  sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.CompanyCategoryUncheckedCreateNestedManyWithoutCompanyInput
+  members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
+  invitations?: Prisma.CompanyInvitationUncheckedCreateNestedManyWithoutCompanyInput
+  media?: Prisma.CompanyMediaUncheckedCreateNestedManyWithoutCompanyInput
+  verificationDocuments?: Prisma.VerificationDocumentUncheckedCreateNestedManyWithoutCompanyInput
+  verificationDecisions?: Prisma.VerificationDecisionUncheckedCreateNestedManyWithoutCompanyInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
+  responses?: Prisma.OfferResponseUncheckedCreateNestedManyWithoutResponderCompanyInput
+  participations?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutCompanyInput
+  dealsAsSeller?: Prisma.DealTermsUncheckedCreateNestedManyWithoutSellerCompanyInput
+  dealsAsBuyer?: Prisma.DealTermsUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  approvals?: Prisma.DealApprovalUncheckedCreateNestedManyWithoutCompanyInput
+  invoicesAsSeller?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSellerCompanyInput
+  invoicesAsBuyer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
+  campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
+  campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedCreateNestedManyWithoutBuyerCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutFuelProductsInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutFuelProductsInput, Prisma.CompanyUncheckedCreateWithoutFuelProductsInput>
+}
+
+export type CompanyUpsertWithoutFuelProductsInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutFuelProductsInput, Prisma.CompanyUncheckedUpdateWithoutFuelProductsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutFuelProductsInput, Prisma.CompanyUncheckedCreateWithoutFuelProductsInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutFuelProductsInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutFuelProductsInput, Prisma.CompanyUncheckedUpdateWithoutFuelProductsInput>
+}
+
+export type CompanyUpdateWithoutFuelProductsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPerson?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showEmailPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showPhonePublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  businessRole?: Prisma.EnumBusinessRoleFieldUpdateOperationsInput | $Enums.BusinessRole
+  size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
+  direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
+  categories?: Prisma.CompanyCategoryUpdateManyWithoutCompanyNestedInput
+  members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
+  invitations?: Prisma.CompanyInvitationUpdateManyWithoutCompanyNestedInput
+  media?: Prisma.CompanyMediaUpdateManyWithoutCompanyNestedInput
+  verificationDocuments?: Prisma.VerificationDocumentUpdateManyWithoutCompanyNestedInput
+  verificationDecisions?: Prisma.VerificationDecisionUpdateManyWithoutCompanyNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
+  responses?: Prisma.OfferResponseUpdateManyWithoutResponderCompanyNestedInput
+  participations?: Prisma.ConversationParticipantUpdateManyWithoutCompanyNestedInput
+  dealsAsSeller?: Prisma.DealTermsUpdateManyWithoutSellerCompanyNestedInput
+  dealsAsBuyer?: Prisma.DealTermsUpdateManyWithoutBuyerCompanyNestedInput
+  approvals?: Prisma.DealApprovalUpdateManyWithoutCompanyNestedInput
+  invoicesAsSeller?: Prisma.InvoiceUpdateManyWithoutSellerCompanyNestedInput
+  invoicesAsBuyer?: Prisma.InvoiceUpdateManyWithoutBuyerCompanyNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
+  campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
+  campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutFuelProductsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPerson?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showEmailPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showPhonePublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  businessRole?: Prisma.EnumBusinessRoleFieldUpdateOperationsInput | $Enums.BusinessRole
+  size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
+  direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.CompanyCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+  members?: Prisma.CompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  invitations?: Prisma.CompanyInvitationUncheckedUpdateManyWithoutCompanyNestedInput
+  media?: Prisma.CompanyMediaUncheckedUpdateManyWithoutCompanyNestedInput
+  verificationDocuments?: Prisma.VerificationDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+  verificationDecisions?: Prisma.VerificationDecisionUncheckedUpdateManyWithoutCompanyNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
+  responses?: Prisma.OfferResponseUncheckedUpdateManyWithoutResponderCompanyNestedInput
+  participations?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutCompanyNestedInput
+  dealsAsSeller?: Prisma.DealTermsUncheckedUpdateManyWithoutSellerCompanyNestedInput
+  dealsAsBuyer?: Prisma.DealTermsUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  approvals?: Prisma.DealApprovalUncheckedUpdateManyWithoutCompanyNestedInput
+  invoicesAsSeller?: Prisma.InvoiceUncheckedUpdateManyWithoutSellerCompanyNestedInput
+  invoicesAsBuyer?: Prisma.InvoiceUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
+  campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
+  campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+}
+
+export type CompanyCreateWithoutFuelClientDiscountsInput = {
+  id?: string
+  slug: string
+  legalName: string
+  tradeName?: string | null
+  registrationNumber: string
+  taxNumber?: string | null
+  country?: string
+  city?: string | null
+  legalAddress: string
+  description?: string | null
+  activities?: string | null
+  customCategory?: string | null
+  website?: string | null
+  facebookUrl?: string | null
+  linkedinUrl?: string | null
+  instagramUrl?: string | null
+  contactPerson: string
+  contactEmail: string
+  contactPhone?: string | null
+  showEmailPublicly?: boolean
+  showPhonePublicly?: boolean
+  logoUrl?: string | null
+  coverUrl?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  verifiedAt?: Date | string | null
+  businessRole?: $Enums.BusinessRole
+  size?: $Enums.CompanySize
+  direction?: string | null
+  sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedCompaniesInput
+  categories?: Prisma.CompanyCategoryCreateNestedManyWithoutCompanyInput
+  members?: Prisma.CompanyMemberCreateNestedManyWithoutCompanyInput
+  invitations?: Prisma.CompanyInvitationCreateNestedManyWithoutCompanyInput
+  media?: Prisma.CompanyMediaCreateNestedManyWithoutCompanyInput
+  verificationDocuments?: Prisma.VerificationDocumentCreateNestedManyWithoutCompanyInput
+  verificationDecisions?: Prisma.VerificationDecisionCreateNestedManyWithoutCompanyInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
+  responses?: Prisma.OfferResponseCreateNestedManyWithoutResponderCompanyInput
+  participations?: Prisma.ConversationParticipantCreateNestedManyWithoutCompanyInput
+  dealsAsSeller?: Prisma.DealTermsCreateNestedManyWithoutSellerCompanyInput
+  dealsAsBuyer?: Prisma.DealTermsCreateNestedManyWithoutBuyerCompanyInput
+  approvals?: Prisma.DealApprovalCreateNestedManyWithoutCompanyInput
+  invoicesAsSeller?: Prisma.InvoiceCreateNestedManyWithoutSellerCompanyInput
+  invoicesAsBuyer?: Prisma.InvoiceCreateNestedManyWithoutBuyerCompanyInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutCompanyInput
+  campaignRequests?: Prisma.CampaignRequestCreateNestedManyWithoutCompanyInput
+  campaignInbox?: Prisma.CampaignRecipientCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutFuelClientDiscountsInput = {
+  id?: string
+  slug: string
+  legalName: string
+  tradeName?: string | null
+  registrationNumber: string
+  taxNumber?: string | null
+  country?: string
+  city?: string | null
+  legalAddress: string
+  description?: string | null
+  activities?: string | null
+  customCategory?: string | null
+  website?: string | null
+  facebookUrl?: string | null
+  linkedinUrl?: string | null
+  instagramUrl?: string | null
+  contactPerson: string
+  contactEmail: string
+  contactPhone?: string | null
+  showEmailPublicly?: boolean
+  showPhonePublicly?: boolean
+  logoUrl?: string | null
+  coverUrl?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  verifiedAt?: Date | string | null
+  businessRole?: $Enums.BusinessRole
+  size?: $Enums.CompanySize
+  direction?: string | null
+  sortOrder?: number | null
+  bankName?: string | null
+  iban?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.CompanyCategoryUncheckedCreateNestedManyWithoutCompanyInput
+  members?: Prisma.CompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
+  invitations?: Prisma.CompanyInvitationUncheckedCreateNestedManyWithoutCompanyInput
+  media?: Prisma.CompanyMediaUncheckedCreateNestedManyWithoutCompanyInput
+  verificationDocuments?: Prisma.VerificationDocumentUncheckedCreateNestedManyWithoutCompanyInput
+  verificationDecisions?: Prisma.VerificationDecisionUncheckedCreateNestedManyWithoutCompanyInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
+  responses?: Prisma.OfferResponseUncheckedCreateNestedManyWithoutResponderCompanyInput
+  participations?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutCompanyInput
+  dealsAsSeller?: Prisma.DealTermsUncheckedCreateNestedManyWithoutSellerCompanyInput
+  dealsAsBuyer?: Prisma.DealTermsUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  approvals?: Prisma.DealApprovalUncheckedCreateNestedManyWithoutCompanyInput
+  invoicesAsSeller?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSellerCompanyInput
+  invoicesAsBuyer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutCompanyInput
+  campaignRequests?: Prisma.CampaignRequestUncheckedCreateNestedManyWithoutCompanyInput
+  campaignInbox?: Prisma.CampaignRecipientUncheckedCreateNestedManyWithoutCompanyInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutBuyerCompanyInput
+  fuelProducts?: Prisma.FuelProductUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutFuelClientDiscountsInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutFuelClientDiscountsInput, Prisma.CompanyUncheckedCreateWithoutFuelClientDiscountsInput>
+}
+
+export type CompanyUpsertWithoutFuelClientDiscountsInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutFuelClientDiscountsInput, Prisma.CompanyUncheckedUpdateWithoutFuelClientDiscountsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutFuelClientDiscountsInput, Prisma.CompanyUncheckedCreateWithoutFuelClientDiscountsInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutFuelClientDiscountsInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutFuelClientDiscountsInput, Prisma.CompanyUncheckedUpdateWithoutFuelClientDiscountsInput>
+}
+
+export type CompanyUpdateWithoutFuelClientDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPerson?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showEmailPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showPhonePublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  businessRole?: Prisma.EnumBusinessRoleFieldUpdateOperationsInput | $Enums.BusinessRole
+  size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
+  direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedCompaniesNestedInput
+  categories?: Prisma.CompanyCategoryUpdateManyWithoutCompanyNestedInput
+  members?: Prisma.CompanyMemberUpdateManyWithoutCompanyNestedInput
+  invitations?: Prisma.CompanyInvitationUpdateManyWithoutCompanyNestedInput
+  media?: Prisma.CompanyMediaUpdateManyWithoutCompanyNestedInput
+  verificationDocuments?: Prisma.VerificationDocumentUpdateManyWithoutCompanyNestedInput
+  verificationDecisions?: Prisma.VerificationDecisionUpdateManyWithoutCompanyNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
+  responses?: Prisma.OfferResponseUpdateManyWithoutResponderCompanyNestedInput
+  participations?: Prisma.ConversationParticipantUpdateManyWithoutCompanyNestedInput
+  dealsAsSeller?: Prisma.DealTermsUpdateManyWithoutSellerCompanyNestedInput
+  dealsAsBuyer?: Prisma.DealTermsUpdateManyWithoutBuyerCompanyNestedInput
+  approvals?: Prisma.DealApprovalUpdateManyWithoutCompanyNestedInput
+  invoicesAsSeller?: Prisma.InvoiceUpdateManyWithoutSellerCompanyNestedInput
+  invoicesAsBuyer?: Prisma.InvoiceUpdateManyWithoutBuyerCompanyNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
+  campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
+  campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutFuelClientDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPerson?: Prisma.StringFieldUpdateOperationsInput | string
+  contactEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showEmailPublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showPhonePublicly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  businessRole?: Prisma.EnumBusinessRoleFieldUpdateOperationsInput | $Enums.BusinessRole
+  size?: Prisma.EnumCompanySizeFieldUpdateOperationsInput | $Enums.CompanySize
+  direction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.CompanyCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+  members?: Prisma.CompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  invitations?: Prisma.CompanyInvitationUncheckedUpdateManyWithoutCompanyNestedInput
+  media?: Prisma.CompanyMediaUncheckedUpdateManyWithoutCompanyNestedInput
+  verificationDocuments?: Prisma.VerificationDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+  verificationDecisions?: Prisma.VerificationDecisionUncheckedUpdateManyWithoutCompanyNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
+  responses?: Prisma.OfferResponseUncheckedUpdateManyWithoutResponderCompanyNestedInput
+  participations?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutCompanyNestedInput
+  dealsAsSeller?: Prisma.DealTermsUncheckedUpdateManyWithoutSellerCompanyNestedInput
+  dealsAsBuyer?: Prisma.DealTermsUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  approvals?: Prisma.DealApprovalUncheckedUpdateManyWithoutCompanyNestedInput
+  invoicesAsSeller?: Prisma.InvoiceUncheckedUpdateManyWithoutSellerCompanyNestedInput
+  invoicesAsBuyer?: Prisma.InvoiceUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
+  campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
+  campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyCreatedByInput = {
@@ -5587,6 +6580,9 @@ export type CompanyUpdateWithoutCreatedByInput = {
   commissions?: Prisma.CommissionUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutCreatedByInput = {
@@ -5640,6 +6636,9 @@ export type CompanyUncheckedUpdateWithoutCreatedByInput = {
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutCompanyNestedInput
   campaignRequests?: Prisma.CampaignRequestUncheckedUpdateManyWithoutCompanyNestedInput
   campaignInbox?: Prisma.CampaignRecipientUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelRequestsSent?: Prisma.FuelRequestUncheckedUpdateManyWithoutBuyerCompanyNestedInput
+  fuelProducts?: Prisma.FuelProductUncheckedUpdateManyWithoutCompanyNestedInput
+  fuelClientDiscounts?: Prisma.FuelClientDiscountUncheckedUpdateManyWithoutBuyerCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateManyWithoutCreatedByInput = {
@@ -5701,6 +6700,9 @@ export type CompanyCountOutputType = {
   commissions: number
   campaignRequests: number
   campaignInbox: number
+  fuelRequestsSent: number
+  fuelProducts: number
+  fuelClientDiscounts: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5721,6 +6723,9 @@ export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   commissions?: boolean | CompanyCountOutputTypeCountCommissionsArgs
   campaignRequests?: boolean | CompanyCountOutputTypeCountCampaignRequestsArgs
   campaignInbox?: boolean | CompanyCountOutputTypeCountCampaignInboxArgs
+  fuelRequestsSent?: boolean | CompanyCountOutputTypeCountFuelRequestsSentArgs
+  fuelProducts?: boolean | CompanyCountOutputTypeCountFuelProductsArgs
+  fuelClientDiscounts?: boolean | CompanyCountOutputTypeCountFuelClientDiscountsArgs
 }
 
 /**
@@ -5852,6 +6857,27 @@ export type CompanyCountOutputTypeCountCampaignInboxArgs<ExtArgs extends runtime
   where?: Prisma.CampaignRecipientWhereInput
 }
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountFuelRequestsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FuelRequestWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountFuelProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FuelProductWhereInput
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountFuelClientDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FuelClientDiscountWhereInput
+}
+
 
 export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5906,6 +6932,9 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   commissions?: boolean | Prisma.Company$commissionsArgs<ExtArgs>
   campaignRequests?: boolean | Prisma.Company$campaignRequestsArgs<ExtArgs>
   campaignInbox?: boolean | Prisma.Company$campaignInboxArgs<ExtArgs>
+  fuelRequestsSent?: boolean | Prisma.Company$fuelRequestsSentArgs<ExtArgs>
+  fuelProducts?: boolean | Prisma.Company$fuelProductsArgs<ExtArgs>
+  fuelClientDiscounts?: boolean | Prisma.Company$fuelClientDiscountsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -6042,6 +7071,9 @@ export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   commissions?: boolean | Prisma.Company$commissionsArgs<ExtArgs>
   campaignRequests?: boolean | Prisma.Company$campaignRequestsArgs<ExtArgs>
   campaignInbox?: boolean | Prisma.Company$campaignInboxArgs<ExtArgs>
+  fuelRequestsSent?: boolean | Prisma.Company$fuelRequestsSentArgs<ExtArgs>
+  fuelProducts?: boolean | Prisma.Company$fuelProductsArgs<ExtArgs>
+  fuelClientDiscounts?: boolean | Prisma.Company$fuelClientDiscountsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6072,6 +7104,9 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     commissions: Prisma.$CommissionPayload<ExtArgs>[]
     campaignRequests: Prisma.$CampaignRequestPayload<ExtArgs>[]
     campaignInbox: Prisma.$CampaignRecipientPayload<ExtArgs>[]
+    fuelRequestsSent: Prisma.$FuelRequestPayload<ExtArgs>[]
+    fuelProducts: Prisma.$FuelProductPayload<ExtArgs>[]
+    fuelClientDiscounts: Prisma.$FuelClientDiscountPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6532,6 +7567,9 @@ export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.
   commissions<T extends Prisma.Company$commissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$commissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   campaignRequests<T extends Prisma.Company$campaignRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$campaignRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   campaignInbox<T extends Prisma.Company$campaignInboxArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$campaignInboxArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fuelRequestsSent<T extends Prisma.Company$fuelRequestsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$fuelRequestsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FuelRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fuelProducts<T extends Prisma.Company$fuelProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$fuelProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FuelProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fuelClientDiscounts<T extends Prisma.Company$fuelClientDiscountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$fuelClientDiscountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FuelClientDiscountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7401,6 +8439,78 @@ export type Company$campaignInboxArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.CampaignRecipientScalarFieldEnum | Prisma.CampaignRecipientScalarFieldEnum[]
+}
+
+/**
+ * Company.fuelRequestsSent
+ */
+export type Company$fuelRequestsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FuelRequest
+   */
+  select?: Prisma.FuelRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FuelRequest
+   */
+  omit?: Prisma.FuelRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FuelRequestInclude<ExtArgs> | null
+  where?: Prisma.FuelRequestWhereInput
+  orderBy?: Prisma.FuelRequestOrderByWithRelationInput | Prisma.FuelRequestOrderByWithRelationInput[]
+  cursor?: Prisma.FuelRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FuelRequestScalarFieldEnum | Prisma.FuelRequestScalarFieldEnum[]
+}
+
+/**
+ * Company.fuelProducts
+ */
+export type Company$fuelProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FuelProduct
+   */
+  select?: Prisma.FuelProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FuelProduct
+   */
+  omit?: Prisma.FuelProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FuelProductInclude<ExtArgs> | null
+  where?: Prisma.FuelProductWhereInput
+  orderBy?: Prisma.FuelProductOrderByWithRelationInput | Prisma.FuelProductOrderByWithRelationInput[]
+  cursor?: Prisma.FuelProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FuelProductScalarFieldEnum | Prisma.FuelProductScalarFieldEnum[]
+}
+
+/**
+ * Company.fuelClientDiscounts
+ */
+export type Company$fuelClientDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FuelClientDiscount
+   */
+  select?: Prisma.FuelClientDiscountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FuelClientDiscount
+   */
+  omit?: Prisma.FuelClientDiscountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FuelClientDiscountInclude<ExtArgs> | null
+  where?: Prisma.FuelClientDiscountWhereInput
+  orderBy?: Prisma.FuelClientDiscountOrderByWithRelationInput | Prisma.FuelClientDiscountOrderByWithRelationInput[]
+  cursor?: Prisma.FuelClientDiscountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FuelClientDiscountScalarFieldEnum | Prisma.FuelClientDiscountScalarFieldEnum[]
 }
 
 /**

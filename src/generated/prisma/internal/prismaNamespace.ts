@@ -431,7 +431,10 @@ export const ModelName = {
   CampaignRequest: 'CampaignRequest',
   CampaignRecipient: 'CampaignRecipient',
   OfferBadge: 'OfferBadge',
-  PasswordReset: 'PasswordReset'
+  PasswordReset: 'PasswordReset',
+  FuelRequest: 'FuelRequest',
+  FuelProduct: 'FuelProduct',
+  FuelClientDiscount: 'FuelClientDiscount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -447,7 +450,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "category" | "company" | "companyCategory" | "companyMember" | "companyInvitation" | "companyMedia" | "verificationDocument" | "verificationDecision" | "offer" | "offerAttachment" | "offerResponse" | "conversation" | "conversationParticipant" | "message" | "dealTerms" | "dealTermsVersion" | "dealTermsItem" | "dealApproval" | "invoice" | "invoiceItem" | "invoiceStatusChange" | "paymentRecord" | "notification" | "report" | "auditLog" | "platformSetting" | "commission" | "commissionRule" | "campaignPackage" | "campaignRequest" | "campaignRecipient" | "offerBadge" | "passwordReset"
+    modelProps: "user" | "session" | "category" | "company" | "companyCategory" | "companyMember" | "companyInvitation" | "companyMedia" | "verificationDocument" | "verificationDecision" | "offer" | "offerAttachment" | "offerResponse" | "conversation" | "conversationParticipant" | "message" | "dealTerms" | "dealTermsVersion" | "dealTermsItem" | "dealApproval" | "invoice" | "invoiceItem" | "invoiceStatusChange" | "paymentRecord" | "notification" | "report" | "auditLog" | "platformSetting" | "commission" | "commissionRule" | "campaignPackage" | "campaignRequest" | "campaignRecipient" | "offerBadge" | "passwordReset" | "fuelRequest" | "fuelProduct" | "fuelClientDiscount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3041,6 +3044,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FuelRequest: {
+      payload: Prisma.$FuelRequestPayload<ExtArgs>
+      fields: Prisma.FuelRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FuelRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FuelRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.FuelRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FuelRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>
+        }
+        findMany: {
+          args: Prisma.FuelRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>[]
+        }
+        create: {
+          args: Prisma.FuelRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>
+        }
+        createMany: {
+          args: Prisma.FuelRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FuelRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.FuelRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>
+        }
+        update: {
+          args: Prisma.FuelRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.FuelRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FuelRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FuelRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.FuelRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.FuelRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuelRequest>
+        }
+        groupBy: {
+          args: Prisma.FuelRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuelRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FuelRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuelRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    FuelProduct: {
+      payload: Prisma.$FuelProductPayload<ExtArgs>
+      fields: Prisma.FuelProductFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FuelProductFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FuelProductFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>
+        }
+        findFirst: {
+          args: Prisma.FuelProductFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FuelProductFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>
+        }
+        findMany: {
+          args: Prisma.FuelProductFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>[]
+        }
+        create: {
+          args: Prisma.FuelProductCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>
+        }
+        createMany: {
+          args: Prisma.FuelProductCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FuelProductCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>[]
+        }
+        delete: {
+          args: Prisma.FuelProductDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>
+        }
+        update: {
+          args: Prisma.FuelProductUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>
+        }
+        deleteMany: {
+          args: Prisma.FuelProductDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FuelProductUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FuelProductUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>[]
+        }
+        upsert: {
+          args: Prisma.FuelProductUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelProductPayload>
+        }
+        aggregate: {
+          args: Prisma.FuelProductAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuelProduct>
+        }
+        groupBy: {
+          args: Prisma.FuelProductGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuelProductGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FuelProductCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuelProductCountAggregateOutputType> | number
+        }
+      }
+    }
+    FuelClientDiscount: {
+      payload: Prisma.$FuelClientDiscountPayload<ExtArgs>
+      fields: Prisma.FuelClientDiscountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FuelClientDiscountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FuelClientDiscountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>
+        }
+        findFirst: {
+          args: Prisma.FuelClientDiscountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FuelClientDiscountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>
+        }
+        findMany: {
+          args: Prisma.FuelClientDiscountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>[]
+        }
+        create: {
+          args: Prisma.FuelClientDiscountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>
+        }
+        createMany: {
+          args: Prisma.FuelClientDiscountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FuelClientDiscountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>[]
+        }
+        delete: {
+          args: Prisma.FuelClientDiscountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>
+        }
+        update: {
+          args: Prisma.FuelClientDiscountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>
+        }
+        deleteMany: {
+          args: Prisma.FuelClientDiscountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FuelClientDiscountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FuelClientDiscountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>[]
+        }
+        upsert: {
+          args: Prisma.FuelClientDiscountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelClientDiscountPayload>
+        }
+        aggregate: {
+          args: Prisma.FuelClientDiscountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuelClientDiscount>
+        }
+        groupBy: {
+          args: Prisma.FuelClientDiscountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuelClientDiscountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FuelClientDiscountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuelClientDiscountCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3693,6 +3918,49 @@ export const PasswordResetScalarFieldEnum = {
 } as const
 
 export type PasswordResetScalarFieldEnum = (typeof PasswordResetScalarFieldEnum)[keyof typeof PasswordResetScalarFieldEnum]
+
+
+export const FuelRequestScalarFieldEnum = {
+  id: 'id',
+  sellerCompanyId: 'sellerCompanyId',
+  buyerCompanyId: 'buyerCompanyId',
+  buyerUserId: 'buyerUserId',
+  fuel: 'fuel',
+  liters: 'liters',
+  status: 'status',
+  unitPrice: 'unitPrice',
+  discount: 'discount',
+  comment: 'comment',
+  invoiceId: 'invoiceId',
+  createdAt: 'createdAt'
+} as const
+
+export type FuelRequestScalarFieldEnum = (typeof FuelRequestScalarFieldEnum)[keyof typeof FuelRequestScalarFieldEnum]
+
+
+export const FuelProductScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  name: 'name',
+  octane: 'octane',
+  note: 'note',
+  price: 'price',
+  discount: 'discount',
+  isVisible: 'isVisible',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type FuelProductScalarFieldEnum = (typeof FuelProductScalarFieldEnum)[keyof typeof FuelProductScalarFieldEnum]
+
+
+export const FuelClientDiscountScalarFieldEnum = {
+  sellerCompanyId: 'sellerCompanyId',
+  buyerCompanyId: 'buyerCompanyId',
+  discount: 'discount'
+} as const
+
+export type FuelClientDiscountScalarFieldEnum = (typeof FuelClientDiscountScalarFieldEnum)[keyof typeof FuelClientDiscountScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -4375,6 +4643,9 @@ export type GlobalOmitConfig = {
   campaignRecipient?: Prisma.CampaignRecipientOmit
   offerBadge?: Prisma.OfferBadgeOmit
   passwordReset?: Prisma.PasswordResetOmit
+  fuelRequest?: Prisma.FuelRequestOmit
+  fuelProduct?: Prisma.FuelProductOmit
+  fuelClientDiscount?: Prisma.FuelClientDiscountOmit
 }
 
 /* Types for Logging */

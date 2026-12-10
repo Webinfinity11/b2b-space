@@ -216,3 +216,19 @@ export type OfferBadge = Prisma.OfferBadgeModel
  * One-time password reset link (only the hash of the token is stored).
  */
 export type PasswordReset = Prisma.PasswordResetModel
+/**
+ * Model FuelRequest
+ * A buyer's fuel order to a fuel seller (see src/lib/fuel.ts). The seller enters the price per litre,
+ * and the invoice is issued with the fixed per-litre discount.
+ */
+export type FuelRequest = Prisma.FuelRequestModel
+/**
+ * Model FuelProduct
+ * A fuel the seller offers; managed by the seller itself.
+ */
+export type FuelProduct = Prisma.FuelProductModel
+/**
+ * Model FuelClientDiscount
+ * Individual discount per litre for one buyer; replaces the fuel's own discount.
+ */
+export type FuelClientDiscount = Prisma.FuelClientDiscountModel

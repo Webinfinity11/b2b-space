@@ -21,6 +21,8 @@ import { loadDealContext } from "@/lib/deals";
 import { CURRENCIES } from "@/lib/currencies";
 import { InvoiceComposer } from "@/components/panel/InvoiceComposer";
 import { Icon } from "@/components/ui/Icon";
+import { FuelChatInvoice, NewFuelInvoice } from "@/components/panel/FuelChatInvoice";
+import { FUEL_DISCOUNT, isFuelSeller } from "@/lib/fuel";
 
 export const metadata: Metadata = { title: ka.chat.title };
 
@@ -43,6 +45,22 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
   const canInvoice = Boolean(deal && deal.dealSide === "SELLER" && deal.can("invoices.manage"));
   const offerFull = canInvoice && c.offer ? await db.offer.findUnique({ where: { id: c.offer.id }, select: { title: true, currency: true, priceMin: true, priceType: true } }) : null;
   const sellerBank = canInvoice && deal?.actingCompanyId ? await db.company.findUnique({ where: { id: deal.actingCompanyId }, select: { bankName: true, iban: true } }) : null;
+
+  // In a fuel chat the seller gets the fuel invoice (price list + per-litre discount), not the general one.
+  const fuelChat = canInvoice && !c.offer && c.subject === ka.fuel.chatSubject && m && isFuelSeller(m.company.slug) ? m : null;
+  const buyerCompanyId = c.participants.find((p) => p.companyId && p.companyId !== fuelChat?.companyId)?.companyId;
+  const [fuels, fuelOrders] =
+    fuelChat && buyerCompanyId
+      ? await Promise.all([
+          db.fuelProduct.findMany({ where: { companyId: fuelChat.companyId }, orderBy: { sortOrder: "asc" } }),
+          db.fuelRequest.findMany({ where: { sellerCompanyId: fuelChat.companyId, buyerCompanyId, status: "NEW" }, orderBy: { createdAt: "asc" } }),
+        ])
+      : [[], []];
+  const individual =
+    fuelChat && buyerCompanyId
+      ? await db.fuelClientDiscount.findUnique({ where: { sellerCompanyId_buyerCompanyId: { sellerCompanyId: fuelChat.companyId, buyerCompanyId } } })
+      : null;
+  const chatFuels = fuels.map((f) => ({ id: f.id, name: f.name, price: f.price?.toFixed(2) ?? "", discount: (individual?.discount ?? f.discount).toFixed(2) }));
 
   const me = c.participants.find((p) => p.userId === user.id);
   const mySide = me?.side ?? c.participants.find((p) => p.companyId && p.companyId === m?.companyId)?.side ?? null;
@@ -72,6 +90,14 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
     );
   };
 
+  const invoiceDefaults = {
+    bankName: sellerBank?.bankName ?? "",
+    iban: sellerBank?.iban ?? "",
+    name: offerFull?.title.replace(/\s*\(დემო\)$/, "") ?? "",
+    currency: offerFull?.currency ?? "GEL",
+    price: offerFull && (offerFull.priceType === "FIXED" || offerFull.priceType === "FROM") ? (offerFull.priceMin?.toString() ?? "") : "",
+  };
+
   // Fixed to the screen height: the messages scroll inside, the page itself stays put.
   return (
     <div className="grid grid-cols-1 gap-4 xl:-mb-6 xl:h-[calc(100dvh-92px)] xl:min-h-[520px] xl:grid-cols-[minmax(0,1fr)_360px] xl:grid-rows-1">
@@ -82,7 +108,7 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
           action={
             canInvoice ? (
               <a href="#invoice" className="hidden h-9 items-center gap-2 rounded-full sm:inline-flex bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent-hover">
-                <Icon name="invoice" size={16} /> {ka.invoice.composerButton}
+                <Icon name="invoice" size={16} /> {fuelChat ? ka.fuel.chatInvoice : ka.invoice.composerButton}
               </a>
             ) : deal?.dealSide === "BUYER" ? (
               <span className="max-w-56 text-right text-xs text-muted">{ka.invoice.chatBuyerHint}</span>
@@ -158,19 +184,30 @@ export default async function ConversationPage({ params }: PageProps<"/app/conve
               <SubmitButton>{ka.chat.send}</SubmitButton>
             </div>
           </ActionForm>
-          {canInvoice && (
+          {fuelChat && (
+            <div id="invoice" className="mt-3 space-y-2 border-t border-line pt-3">
+              {fuelOrders.map((r) => {
+                const f = chatFuels.find((x) => x.name === r.fuel);
+                return (
+                  <FuelChatInvoice
+                    key={r.id}
+                    conversationId={c.id}
+                    fuels={chatFuels}
+                    order={{ id: r.id, fuel: r.fuel, liters: Number(r.liters), price: f?.price ?? "", discount: r.discount?.toFixed(2) ?? f?.discount ?? FUEL_DISCOUNT }}
+                  />
+                );
+              })}
+              <div className="flex flex-wrap items-start gap-2">
+                {chatFuels.length > 0 && (
+                  <NewFuelInvoice key={c.messages.filter((x) => x.kind === "TERMS").length} conversationId={c.id} fuels={chatFuels} hasOrder={fuelOrders.length > 0} />
+                )}
+                <InvoiceComposer conversationId={c.id} currencies={CURRENCIES} defaults={invoiceDefaults} label={ka.fuel.regularInvoice} secondary />
+              </div>
+            </div>
+          )}
+          {canInvoice && !fuelChat && (
             <div className="mt-3 border-t border-line pt-3">
-              <InvoiceComposer
-                conversationId={c.id}
-                currencies={CURRENCIES}
-                defaults={{
-                  bankName: sellerBank?.bankName ?? "",
-                  iban: sellerBank?.iban ?? "",
-                  name: offerFull?.title.replace(/\s*\(დემო\)$/, "") ?? "",
-                  currency: offerFull?.currency ?? "GEL",
-                  price: offerFull && (offerFull.priceType === "FIXED" || offerFull.priceType === "FROM") ? (offerFull.priceMin?.toString() ?? "") : "",
-                }}
-              />
+              <InvoiceComposer conversationId={c.id} currencies={CURRENCIES} defaults={invoiceDefaults} />
             </div>
           )}
         </div>

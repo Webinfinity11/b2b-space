@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { ActionForm, Field, SubmitButton, Textarea } from "@/components/ui/Form";
 import { perkOf, publisherName } from "./OfferFace";
+import { isFuelSeller } from "@/lib/fuel";
 
 /** Offer details with the "start negotiation" form — used by the popup and by the offers side panel. */
 export function OfferDetails({ offer, respondAs, ownSlug, onClose }: { offer: PublicOffer; respondAs: string; ownSlug?: string; onClose: () => void }) {
@@ -53,6 +54,10 @@ export function OfferDetails({ offer, respondAs, ownSlug, onClose }: { offer: Pu
         </div>
       </div>
       <p className="mt-3 rounded-[10px] bg-[#fdf3dc] px-3 py-2 text-xs text-[#8a5a10]">{ka.sgba.commissionNote}</p>
+
+      {offer.publisher.kind === "company" && offer.publisher.slug !== ownSlug && isFuelSeller(offer.publisher.slug) && (
+        <Link href="/fuel" className="mt-4 flex h-11 items-center justify-center rounded-full bg-accent text-sm font-bold text-white hover:bg-accent-hover">{ka.fuel.orderCta}</Link>
+      )}
 
       {offer.publisher.kind === "company" && offer.publisher.slug === ownSlug ? (
         <div className="mt-5 flex justify-end gap-2">

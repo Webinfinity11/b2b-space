@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ActionForm, Field, SubmitButton, Textarea, useFormState } from "@/components/ui/Form";
 import { controlClass } from "@/components/ui/styles";
 import { Icon } from "@/components/ui/Icon";
+import type { FormState } from "@/lib/forms";
 import { formatAmount } from "@/lib/money";
 
 type Row = { name: string; quantity: string; unitPrice: string; unit?: string; description?: string };
@@ -16,11 +17,35 @@ const num = (s: string) => Number(String(s).replace(",", ".")) || 0;
 const fmt = (n: number, cur: string) => formatAmount(n, cur);
 
 /** Inline "create invoice" for the seller, right in the chat. Sends in one click and stays in the chat. */
-export function InvoiceComposer({ conversationId, currencies, defaults }: { conversationId: string; currencies: string[]; defaults: Defaults }) {
+export function InvoiceComposer({
+  conversationId,
+  currencies,
+  defaults,
+  label = i18n.composerButton,
+  secondary = false,
+}: {
+  conversationId: string;
+  currencies: string[];
+  defaults: Defaults;
+  label?: string;
+  /** Second choice next to the fuel invoice: quieter button, and #invoice belongs to the fuel one. */
+  secondary?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const anchor = secondary ? undefined : "invoice";
+  // Once sent the form folds away; the invoice itself appears in the chat.
+  async function send(state: FormState, formData: FormData) {
+    const result = await sendInvoiceAction(state, formData);
+    if (result.ok) {
+      if (window.location.hash === "#invoice") history.replaceState(null, "", window.location.pathname);
+      setOpen(false);
+    }
+    return result;
+  }
   // Buttons elsewhere on the page link to #invoice to open this form.
   useEffect(() => {
+    if (secondary) return;
     const check = () => {
       if (window.location.hash === "#invoice") {
         setOpen(true);
@@ -30,19 +55,19 @@ export function InvoiceComposer({ conversationId, currencies, defaults }: { conv
     check();
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
-  }, []);
+  }, [secondary]);
   if (!open) {
     return (
-      <div id="invoice" ref={ref}>
-        <Button type="button" onClick={() => setOpen(true)}>
-          <Icon name="invoice" size={16} /> {i18n.composerButton}
+      <div id={anchor} ref={ref}>
+        <Button type="button" variant={secondary ? "secondary" : "primary"} size={secondary ? "sm" : "md"} onClick={() => setOpen(true)}>
+          <Icon name="invoice" size={16} /> {label}
         </Button>
       </div>
     );
   }
   return (
-    <div id="invoice" ref={ref} className="w-full rounded-lg border border-accent/60 bg-accent/5 p-3">
-      <ActionForm action={sendInvoiceAction} resetOnSuccess className="space-y-3">
+    <div id={anchor} ref={ref} className="w-full rounded-lg border border-accent/60 bg-accent/5 p-3">
+      <ActionForm action={send} className="space-y-3">
         <input type="hidden" name="conversationId" value={conversationId} />
         <input type="hidden" name="stay" value="1" />
         <Body currencies={currencies} defaults={defaults} onClose={() => setOpen(false)} />

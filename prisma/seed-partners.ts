@@ -70,7 +70,7 @@ async function main() {
           country: "GE",
           city: "თბილისი",
           legalAddress: "საქართველო",
-          description: `${name} — SGBA-ს წევრი და პარტნიორი კომპანია.`,
+          description: `${name} არის SGBA-ს წევრი და პარტნიორი კომპანია.`,
           contactPerson: name,
           contactEmail: email,
           logoUrl,

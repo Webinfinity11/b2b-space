@@ -85,7 +85,10 @@ export const ModelName = {
   CampaignRequest: 'CampaignRequest',
   CampaignRecipient: 'CampaignRecipient',
   OfferBadge: 'OfferBadge',
-  PasswordReset: 'PasswordReset'
+  PasswordReset: 'PasswordReset',
+  FuelRequest: 'FuelRequest',
+  FuelProduct: 'FuelProduct',
+  FuelClientDiscount: 'FuelClientDiscount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -717,6 +720,49 @@ export const PasswordResetScalarFieldEnum = {
 } as const
 
 export type PasswordResetScalarFieldEnum = (typeof PasswordResetScalarFieldEnum)[keyof typeof PasswordResetScalarFieldEnum]
+
+
+export const FuelRequestScalarFieldEnum = {
+  id: 'id',
+  sellerCompanyId: 'sellerCompanyId',
+  buyerCompanyId: 'buyerCompanyId',
+  buyerUserId: 'buyerUserId',
+  fuel: 'fuel',
+  liters: 'liters',
+  status: 'status',
+  unitPrice: 'unitPrice',
+  discount: 'discount',
+  comment: 'comment',
+  invoiceId: 'invoiceId',
+  createdAt: 'createdAt'
+} as const
+
+export type FuelRequestScalarFieldEnum = (typeof FuelRequestScalarFieldEnum)[keyof typeof FuelRequestScalarFieldEnum]
+
+
+export const FuelProductScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  name: 'name',
+  octane: 'octane',
+  note: 'note',
+  price: 'price',
+  discount: 'discount',
+  isVisible: 'isVisible',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type FuelProductScalarFieldEnum = (typeof FuelProductScalarFieldEnum)[keyof typeof FuelProductScalarFieldEnum]
+
+
+export const FuelClientDiscountScalarFieldEnum = {
+  sellerCompanyId: 'sellerCompanyId',
+  buyerCompanyId: 'buyerCompanyId',
+  discount: 'discount'
+} as const
+
+export type FuelClientDiscountScalarFieldEnum = (typeof FuelClientDiscountScalarFieldEnum)[keyof typeof FuelClientDiscountScalarFieldEnum]
 
 
 export const SortOrder = {
