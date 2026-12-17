@@ -5,7 +5,7 @@
  * to the light version by itself in the dark theme. `small` is for the side menu.
  */
 export function BrandLogo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
-  const size = { width: 480, height: 236, className: `h-auto shrink-0 ${small ? "w-[80px]" : "w-[100px]"}` };
+  const size = { width: 480, height: 236, className: `h-auto shrink-0 ${small ? "w-[86px]" : "w-[100px]"}` };
   if (light) return <img alt="" src="/images/brand/logo-light.webp" {...size} />;
   return (
     <>

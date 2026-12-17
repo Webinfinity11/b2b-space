@@ -36,7 +36,7 @@ export function Shell({ variant, groups, top, children, homeHref, label }: { var
 
   const menu = (
     <div className="flex h-full flex-col bg-side text-white">
-      <Link href={homeHref} aria-label={ka.brand} className="flex shrink-0 flex-col items-start gap-2 px-5 pb-2.5 pt-2.5">
+      <Link href={homeHref} aria-label={ka.brand} className="flex shrink-0 flex-col items-start gap-3.5 px-5 pb-3 pt-3">
         <BrandLogo light small />
         {label && <span className="whitespace-nowrap text-[12px] font-semibold leading-none text-white/85">{label}</span>}
       </Link>
