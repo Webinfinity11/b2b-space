@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { ka } from "@/i18n/ka";
-import { Wordmark } from "@/components/ui/Wordmark";
-import { BrandMarkSvg } from "./BrandMark";
+import { BrandLogo } from "./BrandLogo";
 
-/** Bar mark + "B2B Space" wordmark. */
-export function Logo({ href = "/" }: { tone?: "dark" | "light"; href?: string }) {
+/** Platform logo linking to the home page. */
+export function Logo({ href = "/", className = "", width }: { href?: string; className?: string; width?: string }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2.5 text-ink" aria-label={ka.brand}>
-      <BrandMarkSvg className="h-[30px] w-[23px]" />
-      <Wordmark size="sm" />
+    <Link href={href} className={`inline-flex ${className}`} aria-label={ka.brand}>
+      <BrandLogo className={width} />
     </Link>
   );
 }

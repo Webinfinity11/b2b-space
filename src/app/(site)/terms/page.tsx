@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { ka } from "@/i18n/ka";
 import { getPublicSettings } from "@/lib/settings";
-import Link from "next/link";
-import { BrandMarkSvg } from "@/components/ui/BrandMark";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { Logo } from "@/components/ui/Logo";
 
 export const metadata: Metadata = { title: ka.legal.termsTitle };
 
@@ -12,10 +10,7 @@ export default async function Page() {
   const text = (await getPublicSettings()).termsText;
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link href="/" className="mb-6 inline-flex items-center gap-2.5">
-        <BrandMarkSvg className="h-[34px] w-[26px]" />
-        <Wordmark />
-      </Link>
+      <Logo className="mb-6" />
       <h1 className="text-[28px] font-semibold tracking-tight">{ka.legal.termsTitle}</h1>
       <div className={`mt-6 whitespace-pre-line rounded-card border border-line bg-card p-6 text-sm leading-relaxed shadow-card ${text ? "text-ink" : "text-muted"}`}>{text || ka.legal.pending}</div>
     </div>
