@@ -8,7 +8,7 @@ import { formatDate, formatDateTime } from "@/lib/format";
 import { companyName, companyOrder } from "@/lib/public";
 import { SortableList } from "@/components/ui/SortableList";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/Form";
 import { controlClass } from "@/components/ui/styles";
 import { Card, EmptyState, PageHeader } from "@/components/ui/Card";
 
@@ -77,7 +77,7 @@ export default async function RegistrationsPage() {
                   <form action={setUserStatusAction}>
                     <input type="hidden" name="userId" value={u.id} />
                     <input type="hidden" name="status" value="ACTIVE" />
-                    <Button type="submit">{ka.sgba.approveCompany}</Button>
+                    <SubmitButton>{ka.sgba.approveCompany}</SubmitButton>
                   </form>
                   <details className="w-full">
                     <summary className="cursor-pointer text-sm font-medium text-danger">{ka.sgba.rejectCompany}</summary>
@@ -85,7 +85,7 @@ export default async function RegistrationsPage() {
                       <input type="hidden" name="userId" value={u.id} />
                       <input type="hidden" name="status" value="REJECTED" />
                       <input name="reason" required minLength={3} placeholder={ka.admin.rejectReason} className={`${controlClass} h-10 min-w-64 flex-1`} />
-                      <Button type="submit" variant="danger">{ka.sgba.rejectCompany}</Button>
+                      <SubmitButton variant="danger">{ka.sgba.rejectCompany}</SubmitButton>
                     </form>
                   </details>
                 </div>
