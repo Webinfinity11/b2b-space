@@ -2,10 +2,10 @@
 
 /**
  * B2B Business Network logo. `light` is for navy surfaces; the default one switches
- * to the light version by itself in the dark theme. Set the width through className.
+ * to the light version by itself in the dark theme. One size everywhere.
  */
-export function BrandLogo({ light = false, className = "w-[118px]" }: { light?: boolean; className?: string }) {
-  const size = { width: 720, height: 355, className: `h-auto ${className}` };
+export function BrandLogo({ light = false }: { light?: boolean }) {
+  const size = { width: 480, height: 236, className: "h-auto w-[120px]" };
   if (light) return <img alt="" src="/images/brand/logo-light.webp" {...size} />;
   return (
     <>

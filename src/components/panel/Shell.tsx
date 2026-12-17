@@ -37,7 +37,7 @@ export function Shell({ variant, groups, top, children, homeHref, label }: { var
   const menu = (
     <div className="flex h-full flex-col bg-side text-white">
       <Link href={homeHref} aria-label={ka.brand} className="flex shrink-0 flex-col items-start gap-1.5 px-5 pb-3 pt-4">
-        <BrandLogo light className="w-[124px]" />
+        <BrandLogo light />
         {label && <span className="text-[11px] font-semibold leading-none text-white/85">{label}</span>}
       </Link>
       <nav aria-label={ka.nav.menu} className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-3 pt-2 [scrollbar-width:thin]">

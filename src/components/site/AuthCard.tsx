@@ -6,16 +6,6 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
-/** Brand mark used on guest pages. */
-export function BrandMark({ size = 44 }: { size?: number }) {
-  return (
-    <span className="grid shrink-0 place-items-center rounded-[12px] bg-white ring-1 ring-inset ring-line" style={{ width: size, height: size }}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- small static brand file */}
-      <img src="/images/brand/mark.webp" alt="" className="w-[82%]" />
-    </span>
-  );
-}
-
 type Hero = { eyebrow: string; title: string; text: string; points: readonly string[] };
 
 /**
@@ -42,7 +32,7 @@ export function AuthCard({
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <section className="relative hidden overflow-hidden bg-side text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:px-14 lg:py-12 xl:px-20">
         <Link href="/" aria-label={ka.brand} className="relative z-10 self-start">
-          <BrandLogo light className="w-[190px]" />
+          <BrandLogo light />
         </Link>
         <div className="relative z-10 max-w-xl">
           <p className="text-xs font-bold tracking-[0.2em] text-white/70">{hero.eyebrow}</p>
@@ -70,11 +60,10 @@ export function AuthCard({
         <ThemeToggle className="absolute right-4 top-4" />
         <div className="w-full max-w-[600px]">
           <div className="mb-6 flex justify-center lg:hidden">
-            <Logo width="w-[150px]" />
+            <Logo />
           </div>
           <div className="rounded-[20px] border border-line bg-surface p-6 shadow-[0_14px_40px_rgb(33_55_105/0.08)] sm:p-9">
-            <div className="mb-7 flex items-center gap-3.5">
-              <BrandMark />
+            <div className="mb-7">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h1 className="text-[20px] font-bold text-ink">{title}</h1>
